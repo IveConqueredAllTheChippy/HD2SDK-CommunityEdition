@@ -503,10 +503,12 @@ def GetEntryParentMaterialID(entry):
 def InitializeConfig():
     global Global_gamepath, Global_searchpath, Global_configpath, Global_gamepathIsValid
     if os.path.exists(Global_configpath):
-        config = configparser.ConfigParser()
-        config.read(Global_configpath, encoding='utf-8')
+        config = configparser.ConfigParser(interpolation=None) # paths can contain %
         try:
+            config.read(Global_configpath, encoding='utf-8')
             Global_gamepath = config['DEFAULT']['filepath']
+            if Global_gamepath != "" and not Global_gamepath.endswith(('/', '\\')):
+                Global_gamepath += '/'
             Global_searchpath = config['DEFAULT']['searchpath']
         except:
             UpdateConfig()
@@ -527,9 +529,9 @@ def UpdateConfig():
         Global_gamepath = Global_defaultgamepath
     if Global_gamepathIsValid: 
         slim_init(Global_gamepath)
-    config = configparser.ConfigParser()
+    config = configparser.ConfigParser(interpolation=None)
     config['DEFAULT'] = {'filepath' : Global_gamepath, 'searchpath' : Global_searchpath}
-    with open(Global_configpath, 'w') as configfile:
+    with open(Global_configpath, 'w', encoding='utf-8') as configfile:
         config.write(configfile)
     
 #endregion
@@ -2056,7 +2058,10 @@ class ChangeFilepathOperator(Operator, ImportHelper):
         if not os.path.exists(settings_path):
             self.report({'ERROR'}, f"Selected Directory is Invalid: {filepath}. The 'settings.ini' file was not found within the Helldivers 2 directory.")
             return{'CANCELLED'}
-        Global_gamepath = filepath.replace('\\', '/')
+        filepath = filepath.replace('\\', '/').rstrip('/') + '/'
+        if filepath != Global_gamepath:
+            Global_TocManager.UnloadArchives() # these belong to the old path
+        Global_gamepath = filepath
         Global_gamepathIsValid = True
         UpdateConfig()
         PrettyPrint(f"Changed Game File Path: {Global_gamepath}")
