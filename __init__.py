@@ -415,7 +415,11 @@ def GetArchiveNameFromID(EntryID):
     for hash in Global_ArchiveHashes:
         if hash[0] == EntryID:
             return hash[1]
-    return ""
+    # archives without a label: the archive ID is the hash of the package name
+    try:
+        return Global_NameHashes.get(int(EntryID, 16), "")
+    except ValueError: # patches
+        return ""
 
 def GetArchiveIDFromName(Name):
     for hash in Global_ArchiveHashes:
@@ -3987,9 +3991,22 @@ class SearchArchivesOperator(Operator):
             self.PrevSearch = self.SearchField
 
             self.ArchivesToDisplay = []
+            self.MoreArchives = False
             for Entry in Global_ArchiveHashes:
                 if Entry[1].lower().find(self.SearchField.lower()) != -1:
                     self.ArchivesToDisplay.append([Entry[0], Entry[1]])
+            # also find archives by their package name, only when searching as there are thousands of them
+            if len(self.SearchField) >= 3:
+                labeled = {Entry[0] for Entry in Global_ArchiveHashes}
+                for Archive in Global_TocManager.SearchArchives:
+                    if Archive.Name in labeled:
+                        continue
+                    Name = GetArchiveNameFromID(Archive.Name)
+                    if self.SearchField.lower() in Name.lower():
+                        if len(self.ArchivesToDisplay) >= 200:
+                            self.MoreArchives = True
+                            break
+                        self.ArchivesToDisplay.append([Archive.Name, Name])
     
         if self.SearchField != "" and len(self.ArchivesToDisplay) == 0:
             row = layout.row(); row.label(text="No Archive IDs Found")
@@ -4003,6 +4020,8 @@ class SearchArchivesOperator(Operator):
                 row = layout.row()
                 row.label(text=Archive[1], icon='GROUP')
                 row.operator("helldiver2.archives_import", icon= 'FILE_NEW', text="").paths_str = Global_gamepath + str(Archive[0])
+            if self.MoreArchives:
+                row = layout.row(); row.label(text="There are more results, please search for a longer name")
 
     def execute(self, context):
         return {'FINISHED'}
@@ -4011,6 +4030,7 @@ class SearchArchivesOperator(Operator):
         self.SearchField = ""
         self.PrevSearch = "NONE"
         self.ArchivesToDisplay = []
+        self.MoreArchives = False
 
         wm = context.window_manager
         return wm.invoke_props_dialog(self)
