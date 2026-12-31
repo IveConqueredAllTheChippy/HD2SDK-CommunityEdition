@@ -1,5 +1,5 @@
 bl_info = {
-    "name": "Helldivers 2 SDK: Community Edition",
+    "name": "Helldivers 2 SDK: Community Edition (fixed fork)",
     "version": (3, 13, 0),
     "blender": (4, 0, 0),
     "category": "Import-Export",
@@ -126,7 +126,7 @@ Global_addonUpToDate = None
 Global_showChangelog = False
 
 Global_archieHashLink   = "https://raw.githubusercontent.com/Boxofbiscuits97/HD2SDK-CommunityEdition/main/hashlists/archivehashes.json"
-Global_friendlyNameLink = "https://raw.githubusercontent.com/Boxofbiscuits97/HD2SDK-CommunityEdition/main/hashlists/friendlynames.txt"
+Global_friendlyNameLink = "https://raw.githubusercontent.com/IveConqueredAllTheChippy/HD2SDK-CommunityEdition/main/hashlists/friendlynames.txt"
 
 Global_previousRandomHash = 0
 
@@ -4134,7 +4134,7 @@ class GithubOperator(Operator):
     bl_description = "Opens The Github Page"
 
     def execute(self, context):
-        url = "https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition"
+        url = "https://github.com/IveConqueredAllTheChippy/HD2SDK-CommunityEdition"
         webbrowser.open(url, new=0, autoraise=True)
         return{'FINISHED'}
     
@@ -4926,7 +4926,7 @@ class MY_UL_List(UIList):
         return flt_flags, flt_neworder
 
 class HellDivers2ToolsPanel(Panel):
-    bl_label = f"Helldivers 2 SDK: Community Edition v{bl_info['version'][0]}.{bl_info['version'][1]}.{bl_info['version'][2]}"
+    bl_label = f"Helldivers 2 SDK: Community Edition (fixed fork) v{bl_info['version'][0]}.{bl_info['version'][1]}.{bl_info['version'][2]}"
     bl_idname = "SF_PT_Tools"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
@@ -5079,7 +5079,7 @@ class HellDivers2ToolsPanel(Panel):
             row = layout.row()
             row.alignment = 'CENTER'
             row.scale_y = 2
-            row.operator("helldiver2.update", icon = 'URL')
+            row.operator("helldiver2.github", icon = 'URL') # the auto update would replace this fork with the original
             row.separator()
 
         if Global_showChangelog:
