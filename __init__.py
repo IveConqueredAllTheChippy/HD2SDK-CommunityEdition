@@ -284,40 +284,36 @@ def CheckAddonUpToDate():
                 PrettyPrint("Addon is outdated!")
         else:
             PrettyPrint(f"Request Failed, Cannot check latest Version. Status: {req.status_code}", "warn")
-    except requests.ConnectionError:
-        PrettyPrint("Connection failed. Please check your network settings.", "warn")
-    except requests.HTTPError as err:
-        PrettyPrint(f"HTTP error occurred: {err}", "warn")
+    except (requests.RequestException, ValueError, LookupError) as err:
+        PrettyPrint(f"Could not check for the latest version: {err}", "warn")
         
-def UpdateArchiveHashes():
+def DownloadHashlist(link, path, name, check):
+    # only replace the local file once the new one is complete and readable
     try:
-        req = requests.get(Global_archieHashLink, timeout=5)
+        req = requests.get(link, timeout=5)
         req.raise_for_status()  # Check if the request is successful.
-        if req.status_code == requests.codes.ok:
-            file = open(Global_archivehashpath, "w")
-            file.write(req.text)
-            PrettyPrint(f"Updated Archive Hashes File")
-        else:
-            PrettyPrint(f"Request Failed, Could not update Archive Hashes File", "warn")
-    except requests.ConnectionError:
-        PrettyPrint("Connection failed. Please check your network settings.", "warn")
-    except requests.HTTPError as err:
-        PrettyPrint(f"HTTP error occurred: {err}", "warn")
+        if req.text.strip() == "":
+            raise ValueError("the downloaded file is empty")
+        check(req.text)
+        temp_path = path + ".tmp"
+        with open(temp_path, "w", encoding="utf-8") as f:
+            f.write(req.text)
+        os.replace(temp_path, path)
+        PrettyPrint(f"Updated {name} File")
+    except requests.RequestException as err:
+        PrettyPrint(f"Request failed, could not update {name} File: {err}", "warn")
+    except (ValueError, OSError) as err:
+        PrettyPrint(f"Could not update {name} File: {err}", "warn")
+
+def UpdateArchiveHashes():
+    DownloadHashlist(Global_archieHashLink, Global_archivehashpath, "Archive Hashes", json.loads)
 
 def UpdateFriendlyNames():
-    try:
-        req = requests.get(Global_friendlyNameLink, timeout=5)
-        req.raise_for_status()  # Check if the request is successful.
-        if req.status_code == requests.codes.ok:
-            file = open(Global_friendlynamespath, "w")
-            file.write(req.text)
-            PrettyPrint(f"Updated Friendly Names File")
-        else:
-            PrettyPrint(f"Request Failed, Could not update Friendly Names File", "warn")
-    except requests.ConnectionError:
-        PrettyPrint("Connection failed. Please check your network settings.", "warn")
-    except requests.HTTPError as err:
-        PrettyPrint(f"HTTP error occurred: {err}", "warn")
+    def check(text):
+        for line in text.splitlines():
+            file_id, name = line.split(" ", 1)
+            int(file_id)
+    DownloadHashlist(Global_friendlyNameLink, Global_friendlynamespath, "Friendly Names", check)
 
 def EntriesFromStrings(file_id_string, type_id_string, IgnorePatch=False):
     FileIDs = file_id_string.split(',')
@@ -440,7 +436,7 @@ def AddFriendlyName(ID, Name):
     SaveFriendlyNames()
 
 def SaveFriendlyNames():
-    with open(Global_friendlynamespath, 'w') as f:
+    with open(Global_friendlynamespath, 'w', encoding="utf-8") as f:
         for ID, Name in Global_NameHashes.items():
             if Name != "":
                 string = str(ID) + " " + str(Name)
@@ -459,7 +455,7 @@ def LoadTypeHashes():
 
 Global_NameHashes = {} # file ID -> friendly name
 def LoadNameHashes():
-    with open(Global_friendlynamespath, 'r') as f:
+    with open(Global_friendlynamespath, 'r', encoding="utf-8") as f:
         for line in f.readlines():
             parts = line.split(" ", 1)
             if int(parts[0]) not in Global_NameHashes:
@@ -473,8 +469,8 @@ def LoadHash(path, title):
             Global_ArchiveHashes.append([parts[0], title + parts[1].replace("\n", "")])
                 
 def LoadArchiveHashes():
-    file = open(Global_archivehashpath, "r")
-    data = json.load(file)
+    with open(Global_archivehashpath, "r", encoding="utf-8") as file:
+        data = json.load(file)
 
     for title in data:
         for innerKey in data[title]:
