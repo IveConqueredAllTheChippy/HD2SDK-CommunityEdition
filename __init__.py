@@ -2380,7 +2380,7 @@ class RenamePatchOperator(Operator):
         return{'FINISHED'}
     
     def invoke(self, context, event):
-        if Global_TocManager.ActiveArchive == None:
+        if Global_TocManager.ActivePatch == None:
             self.report({"ERROR"}, "No patch exists, please create one first")
             return {'CANCELLED'}
         return context.window_manager.invoke_props_dialog(self)
@@ -2685,7 +2685,8 @@ class AddEntryToPatchOperator(Operator):
         
         Entries = EntriesFromStrings(self.object_id, self.object_typeid)
         for Entry in Entries:
-            Global_TocManager.AddEntryToPatch(Entry.FileID, Entry.TypeID)
+            if Entry != None and not Global_TocManager.IsInPatch(Entry):
+                Global_TocManager.AddEntryToPatch(Entry.FileID, Entry.TypeID)
         return{'FINISHED'}
 
 class RemoveEntryFromPatchOperator(Operator):
@@ -2697,7 +2698,8 @@ class RemoveEntryFromPatchOperator(Operator):
     def execute(self, context):
         Entries = EntriesFromStrings(self.object_id, self.object_typeid)
         for Entry in Entries:
-            Global_TocManager.RemoveEntryFromPatch(Entry.FileID, Entry.TypeID)
+            if Entry != None:
+                Global_TocManager.RemoveEntryFromPatch(Entry.FileID, Entry.TypeID)
         LoadEntryLists()
 
         # Redraw
@@ -3656,7 +3658,7 @@ class ImportStingrayAnimationOperator(Operator):
     def execute(self, context):
         # check if armature selected
         armature = context.active_object
-        if armature.type != "ARMATURE":
+        if armature is None or armature.type != "ARMATURE":
             self.report({'ERROR'}, "Please select an armature to import the animation to")
             return {'CANCELLED'}
         animation_id = self.object_id
@@ -3680,11 +3682,11 @@ class SaveStingrayAnimationOperator(Operator):
         if PatchesNotLoaded(self):
             return{'CANCELLED'}
         object = bpy.context.active_object
-        if object.animation_data is None or object.animation_data.action is None:
-            self.report({'ERROR'}, "Armature has no active action!")
-            return {'CANCELLED'}
         if object == None or object.type != "ARMATURE":
             self.report({'ERROR'}, "Please select an armature")
+            return {'CANCELLED'}
+        if object.animation_data is None or object.animation_data.action is None:
+            self.report({'ERROR'}, "Armature has no active action!")
             return {'CANCELLED'}
         action_name = object.animation_data.action.name
         if bpy.app.version[0] == 4:
@@ -3712,6 +3714,9 @@ class SaveStingrayAnimationOperator(Operator):
             return{'CANCELLED'}
         if not animation_entry.IsLoaded: animation_entry.Load(True, False)
         bones_entry = Global_TocManager.GetEntry(int(bones_id), BoneID, SearchAll=True, IgnorePatch=False)
+        if not bones_entry:
+            self.report({'ERROR'}, f"Could not find bones entry: {bones_id} of armature: {object.name}")
+            return{'CANCELLED'}
         bones_data = bones_entry.TocData
         if not Global_TocManager.IsInPatch(animation_entry):
             animation_entry = Global_TocManager.AddEntryToPatch(int(entry_id), AnimationID)
@@ -3725,7 +3730,7 @@ class SaveStingrayAnimationOperator(Operator):
             return {'CANCELLED'}
         wasSaved = animation_entry.Save()
         if not wasSaved:
-            self.report({"ERROR"}, f"Failed to save animation for armature {bpy.context.selected_objects[0].name}.")
+            self.report({"ERROR"}, f"Failed to save animation for armature {object.name}.")
             return{'CANCELLED'}
         self.report({'INFO'}, f"Saved Animation")
         return {'FINISHED'}
@@ -4388,7 +4393,7 @@ def CustomPropertyContext(self, context):
         layout.separator()
 
     layout.operator("helldiver2.archive_animation_save", icon='ARMATURE_DATA')
-    if bpy.context.object.type == "ARMATURE":
+    if bpy.context.object is not None and bpy.context.object.type == "ARMATURE":
         if bpy.context.object.get("StateMachineID", None) is not None:
             layout.operator("helldiver2.search_animations", text="Show Animations for this Armature", icon='VIEWZOOM').state_machine_id = bpy.context.object.get("StateMachineID")
 
