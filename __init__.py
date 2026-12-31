@@ -362,18 +362,15 @@ def GetDisplayData():
         for entry_type, entries in Global_TocManager.ActiveArchive.TocDict.items():
             DisplayTocEntries.extend([[Entry, False] for Entry in entries.values()])
         DisplayTocTypes   = [Type for Type in Global_TocManager.ActiveArchive.TocTypes]
-        AddedTypes   = [Type.TypeID for Type in DisplayTocTypes]
-        AddedEntries = [Entry[0].FileID for Entry in DisplayTocEntries]
+        AddedTypes   = {Type.TypeID for Type in DisplayTocTypes}
         if Global_TocManager.ActivePatch != None:
             for Type in Global_TocManager.ActivePatch.TocTypes:
                 if Type.TypeID not in AddedTypes:
-                    AddedTypes.append(Type.TypeID)
+                    AddedTypes.add(Type.TypeID)
                     DisplayTocTypes.append(Type)
-            for entry_type, entries in Global_TocManager.ActivePatch.TocDict.items(): # this seems wrong
-                for Entry in entries.values():
-                    if Entry.FileID not in AddedEntries:
-                        AddedEntries.append(Entry.FileID)
-                        DisplayTocEntries.append([Entry, True])
+            for entry_type, entries in Global_TocManager.ActivePatch.TocDict.items():
+                archive_entries = Global_TocManager.ActiveArchive.TocDict.get(entry_type, {})
+                DisplayTocEntries.extend([[Entry, True] for Entry in entries.values() if Entry.FileID not in archive_entries])
     return [DisplayTocEntries, DisplayTocTypes]
 
 def SaveUnsavedEntries(self):
