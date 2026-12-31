@@ -1,3 +1,41 @@
+# Helldivers 2 SDK: Community Edition, fixed fork
+This is [Helldivers 2 SDK: Community Edition](https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition) 3.13.0 with fixes and more names. It looks the same and works the same way, apart from the changes below. The fixes are offered to the original project. If they are merged there, please use the original again.
+
+### What is fixed
+- The addon enables when GitHub is slow, and a broken download no longer replaces the name lists.
+- Names you set yourself are kept.
+- **Save Blender Texture** saves your image, before it kept the original one without telling you.
+- Textures no longer end up in the wrong slot when a material input is not connected.
+- Importing a PNG, DDS or XAML only changes your patch and not the loaded archive.
+- Search by entry ID, bulk load, load by ID and the patch zip export work again in the cases where they failed.
+- Animations whose float curves change over time load and save, and state machines are saved the way the game has them.
+- Data in patches is aligned to 16 bytes, like in the archives of the game.
+- Normals no longer drift a little with every import and save.
+- Blender 5.3 can be used.
+- About 8,850 more names for files, bones, shader variables and textures. Archives without a label show their package name.
+
+The [list of commits](https://github.com/IveConqueredAllTheChippy/HD2SDK-CommunityEdition/commits/main) explains each change. They were tested with Blender 4.5, 5.0, 5.2 and 5.3 in background mode. The Windows interface, Blender 4.0 and the results inside the game were not tested, so keep a backup of your work.
+
+### How to install
+1. In Blender under `Edit > Preferences > Add-ons`, disable the original addon, restart Blender, then remove it. Both together do not work.
+2. On this page click `Code > Download ZIP`.
+3. In the same window choose `Install from Disk` (`Install` in Blender 4.0 and 4.1), pick the zip and enable the addon.
+4. Set the game path again.
+
+To update, disable this fork, restart Blender, remove it, then repeat steps 2 and 3. The addon says it is outdated when the original has a new version. The Github button then opens this page, but the fork may not have that version yet. The changelog button opens the page of the original.
+
+Please report problems with this fork here and not to the original project.
+
+### Credits and licence
+- The addon is the work of the [Toasted modding team](https://github.com/kboykboy2/io_scene_helldivers2), Boxofbiscuits97, Irastris, Evie and the [other contributors](https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition/graphs/contributors). Their code has no licence, so all rights stay with them, and the addon as a whole is not under an open source licence.
+- Only the changes made in this fork are under [GPL-3.0](licenses/GPL-3.0.txt). The original project may use them under any licence it picks.
+- The added names come from [Filediver](https://github.com/xypwn/filediver) and stay under its [BSD 3-Clause licence](hashlists/FILEDIVER-LICENSE.txt).
+- The changes were written with the help of Claude.
+
+---
+
+The README of the original project follows. Its download link leads to the original addon, for this fork use the steps above.
+
 # Helldivers 2 SDK: Community Edition
 A Blender addon facilitating the modding of textures, meshes and materials contained within Helldivers 2 archives.
 
