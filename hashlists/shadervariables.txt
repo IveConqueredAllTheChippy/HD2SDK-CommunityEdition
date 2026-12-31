@@ -52,6 +52,7 @@ AberrateRed 0x219aa092
 AbilityActive 0xcd4f2a4a
 AbilityDone 0x7b2a0312
 AbilityInterrupted 0x862b5157
+AboveExp 0xb2162228
 AbsoluteHeight 0xe0d994fa
 AccelCurve 0xafd2b511
 AccelerationEnd 0x3d3b95b8
@@ -168,6 +169,7 @@ ActivatePower 0xcaefa86b
 ActivatePowerDone 0xf6d27dcd
 ActivateThump 0x637bb2be
 Activated 0xfa3b46fd
+ActivationTime 0x9564089c
 Active 0xb19ad128
 ActiveDone 0xc42576b9
 ActiveMagazine 0x4b02f35b
@@ -308,7 +310,9 @@ AmbientColorAmount 0xd622553e
 AmbientDiffuseGroundBounceTint 0xbafd905f
 AmbientDiffuseNearFarProbeLerp 0xb037be
 AmbientDiffuseTint 0x9205cfa0
+AmbientDirection 0x222eee54
 AmbientLoop 0xf2e8d440
+AmbientOcclusion 0x7c21d8b1
 AmbientOcclusionWeights 0xaae21770
 AmbientOnlyVisualization 0x9e10fb3b
 Ammo 0x7e5c5e5c
@@ -695,6 +699,7 @@ AtlasSelector 0x9d37114
 AtlasSize 0xdcd9a22e
 AtlasSizeRatio 0x29d1f98d
 AtlasTex 0x15d5813b
+Atlas_Size 0x6f301182
 Atmosphere 0xf152da80
 AtmosphereEnabled 0x3ba8e914
 AtmosphereIntensity 0x720323ed
@@ -975,6 +980,8 @@ BackDoor 0xd0781a0c
 BackEngine 0xf96c5cca
 BackFaceGibMask 0x9c5864fd
 BackFaceMask 0x6d9666e2
+BackFaceMax 0xdf4ba2ea
+BackFaceMin 0x884b1790
 BackFaceVisibility 0xbf4f4e8c
 BackHatch 0xfa833708
 BackHatchLower 0xc302234a
@@ -1116,6 +1123,7 @@ BaseColorMult 0xe99cd802
 BaseColorOpacity 0xe2721bdb
 BaseColorScrolled 0xb6859653
 BaseColor_ 0x604318cd
+BaseColour 0x633ad923
 BaseData 0xc2eb8d6e
 BaseDone 0xb1f633c5
 BaseElevationArm 0xcc05273f
@@ -1168,7 +1176,11 @@ BeaconRetract 0xbbab3e85
 BeamColor 0x796bd237
 BeamColorMultiplier 0x98a182a8
 BeamCoreThinness 0x2d399cca
+BeamExp 0x1318b7d1
+BeamIntensity 0xbd0c39ac
+BeamLength 0xac1292d7
 BeamTex01 0x869f2d3c
+BeamWidth 0x33d2a239
 Beamer 0x890c997c
 BeamerChampionGun 0xb346e7b6
 BeamerDamaged 0x8405df41
@@ -1206,6 +1218,7 @@ BellyEntrails21 0xc12c7872
 BellyEntrails22 0xfee6783c
 BellyEntrails23 0x561d5e2e
 BellyEntrails31 0xb954a091
+BelowExp 0x294f332f
 Belt01 0x8c24ded8
 Belt02 0xb7ded926
 Belt03 0x2f9b02f6
@@ -1342,6 +1355,7 @@ BlueCorpSpade01 0x62115bf0
 BlueCorpToolRack01 0x89b95b9d
 BlueCorpWeatherVane01 0x9c7fb7cf
 BluenoiseTexture 0x730dc38f
+BlurRadius 0xb41ebd3c
 BlurSubdermal 0x3a4d1447
 Bodies 0xe5728afc
 Body 0xaa1db0b0
@@ -1482,6 +1496,8 @@ BottomWing 0x1410f16f
 BoundingMax 0xb7d617f4
 BoundingMin 0xe571f42f
 BoundingVolume 0x62c16ee4
+BoundsMask 0xb89e548f
+BoundsOffset 0x19835b7d
 BowL 0xf81dbc99
 BowR 0x22962b19
 Box 0x9eef98b4
@@ -1527,6 +1543,7 @@ BridgeGalaxyTable01 0x8c1c5ab0
 BridgeShell 0xba61f10c
 BridgeWindows 0xc29c73ac
 Brightness 0x7bbee89
+BrightnessAdjust 0x24db6b95
 BrightnessMult 0x97cf0009
 BroadPhaseAabb 0x7670a190
 BroadPhaseIndices 0x77a22ba5
@@ -3553,7 +3570,9 @@ ChangePercentage 0x1df2c1e6
 Channel 0x69de5123
 Channel01 0x8f83e532
 Channel02 0x496435ed
+ChannelMask 0xc7360d7e
 ChannelPicker 0x9f3eb3b
+ChannelSelect 0x6c7ce5a2
 ChannelSelection 0xe9b736c5
 CharacterData 0x916ca481
 CharacterId 0x847bec99
@@ -3716,6 +3735,11 @@ ClusteredShadingData 0xd3e92882
 CoH9 0xec6ce310
 CoI3 0x8e726dd7
 CoalNt 0x0c4de4b8
+CobwebColor 0xaa31973b
+CobwebIntensity 0x8aefc6d8
+CobwebResolution 0x1d3c6a38
+CobwebRoughness 0xdf9d64e9
+CobwebUvSeed 0x22aa32ae
 Cocked 0xc66b3015
 Cockpit 0x51c902bf
 Cockpit1 0x9b3fc42b
@@ -3732,6 +3756,7 @@ CogPistonParentR 0x6cdbf112
 CogR 0x543cd329
 CoilsDown 0x5f08a52d
 CoilsUp 0x4cff6751
+Col 0x8794bb97
 ColRoofProp03 0x7e7981f
 Collar 0x775643c9
 CollarLeft 0xce3ff189
@@ -4514,6 +4539,7 @@ DebugRendering 0x217a0094
 DebugScale 0xf2881ce7
 DebugShadowLod 0x303e5b68
 DebugSpace 0xcc4680f5
+DebugSpeed 0x2da03a34
 DebugSwitch 0xa9698ab5
 DebugSwitchNew 0xa26a255e
 DebugSwitchOld 0x8ee2cf40
@@ -4522,10 +4548,17 @@ DebugVieew 0x3db44e4f
 Decal 0x130f2a92
 DecalAlphaOffset 0xf339d7b2
 DecalAlphaSharpness 0xaba6d287
+DecalChannelSelection 0x2f2546fb
 DecalColorTint 0x35f6f51a
 DecalDamage 0x16812edf
 DecalFadeExp 0x3ee74976
 DecalFadeStart 0x3809a4d1
+DecalId 0x3fd82983
+DecalIdOffsetX 0xda6a19ad
+DecalIdOffsetY 0x79c2f3b8
+DecalLutId 0x8ba673c3
+DecalLutSizeX 0x6b35ea87
+DecalLutSizeY 0xbe8c8d7a
 DecalMetallic 0x591f42a5
 DecalMetallicBlend 0xb1b56790
 DecalNormalIntensity 0x32ee23d2
@@ -4535,6 +4568,8 @@ DecalRoughness 0x244a4441
 DecalRoughnessBlend 0x2712d85c
 DecalScalarfieldEnd 0x5d8c6616
 DecalSheet 0x632a8b80
+DecalSizeX 0x802cbd58
+DecalSizeY 0x850ca7b3
 DecalWear 0x5b1428bc
 Decals 0x86c8c90f
 DeepWaterColor 0xe779fe59
@@ -4567,6 +4602,7 @@ DepthFadeDistanceNear 0x50263785
 DepthFadeMax 0x96b44a51
 DepthFadeMin 0x2c83c251
 DepthFresnel 0x8cb3e6e6
+DepthMask 0xeb6441df
 DepthMultipiler 0x39e65fb0
 DepthNormalScatterWeight 0xbd17656f
 DepthPower 0x112649cd
@@ -4630,6 +4666,7 @@ DetailRoughnessClearcoatIntensity2 0x014cb700
 DetailSpeed 0x8b187128
 DetailTex 0xf98491cc
 DetailTile 0x4d0e6d2a
+DetailTileFactor 0x607b1885
 DetailTileFactorMult 0xcfa59fe4
 DetailTrimsheetMetallicCeramicMasking 0x231f784
 DetailTrimsheetNar 0x221cab58
@@ -4658,6 +4695,7 @@ DirtAo 0xe3d41d1c
 DirtAoCoverage 0x64aab07b
 DirtAoSharpness 0x811d1cae
 DirtColor 0xbf23c180
+DirtCurve 0x117d79d4
 DirtDetailAo 0xe3d919ca
 DirtDetailMask 0xa9ab99c1
 DirtDetailMasking 0xa83f44cd
@@ -4665,6 +4703,7 @@ DirtDetailSharpness 0x46fb4810
 DirtGlobalAmount 0xa3351311
 DirtGradientMax 0x6ddbae8f
 DirtGradientMin 0x6fd0b9e7
+DirtHeight 0xa12bfe37
 DirtIntensity 0x729b4cb1
 DirtMap 0x38e4b36f
 DirtMetallic 0xee9b82bf
@@ -4677,6 +4716,7 @@ DirtScaleBc4cb4708badf43b 0x49276e7f
 DirtSharpness 0x1b90e5fc
 DirtStretch 0xbdad61f1
 DirtStretchF795cf78 0x4fbd202d
+DirtTint 0x62ae92d7
 Disable 0x7c4f066f
 DisableTriplanarDistance 0x957d9fcd
 DisableTriplanarTiling 0x9a1383e5
@@ -4727,6 +4767,7 @@ DistFadeOffset 0x918b6a8c
 DistFadeOffset01 0x4ad6b4b8
 DistMult 0x3e61d866
 DistOffset 0x4f3d4be4
+DistScale 0x20fd07aa
 DistScaleMax 0x2680b90e
 DistScaleMin 0x392725d3
 DistScaleOffset 0xd1dc7ec0
@@ -4770,6 +4811,7 @@ Distress 0x98104a2d
 DistressTexture 0x6f9d2f7a
 DistressUvInfo 0xf1c6d779
 Distscale 0xa3a280e9
+DitherExponent 0x2fabab5c
 DiveDone 0xd9989c81
 DivingPanic 0x6deca269
 DoFlash 0x4b921b87
@@ -5026,6 +5068,8 @@ EllipseColorMult 0x199ca16b
 EllipseDamageOverride 0x15db6a5f
 EllipseEnabled 0xd411e966
 EllipseExp 0xa6facdc9
+EllipseHeight 0xf8728eff
+EllipseIntensity 0xeccf3481
 EllipseMask 0x73b5fc89
 EllipseMaskHeight 0xd1afe7d1
 EllipseMaskShape 0x957ae072
@@ -5033,7 +5077,9 @@ EllipseMaskSharp 0x60f15714
 EllipseMaskToggle 0x849a7c30
 EllipseMaskTotal 0xe44d28e7
 EllipseMaskWidth 0x5ba58e15
+EllipseOffset 0xee6fa32c
 EllipseSharpEdge 0x42384775
+EllipseWidth 0x9c748d5f
 Emblem 0x98fee5e2
 Embryo01 0x4172a830
 Emerge 0x39f1afd
@@ -5049,8 +5095,11 @@ EmissiveAlphaMask 0x717d4551
 EmissiveAmount 0x20d0ead0
 EmissiveAnimation 0x7415ab88
 EmissiveAoRange 0x90833014
+EmissiveAoRoughnessIntensity 0xd0c7b31c
 EmissiveBase 0x3e6e30e7
+EmissiveBaseColorAoRoughness 0xd69a2b5c
 EmissiveBaseColorCurve 0x4415088c
+EmissiveBaseColorIntensity 0x1f059083
 EmissiveBaseColorLerp 0x878ea26b
 EmissiveBaseColorLuminanceRange 0x5471e666
 EmissiveBaseColorTint 0x38c9a2b5
@@ -5058,12 +5107,19 @@ EmissiveBoost 0x3ec520d2
 EmissiveColor 0xc985395a
 EmissiveColor01 0x8a32f0c
 EmissiveColor02 0x6843b1da
+EmissiveColor03 0x0900dc65
 EmissiveColorA 0xae6e0ea9
 EmissiveColorAo 0x49273582
 EmissiveColorContrast 0x90070c08
 EmissiveColorCuravture 0xa26623eb
 EmissiveColorPower 0x1517464f
+EmissiveColour 0x2ac1ad59
+EmissiveContrast 0xce92ae5d
 EmissiveControls 0x7d672bb
+EmissiveDistanceBias 0xa14fc331
+EmissiveDistanceIntensity 0xce2d6f1f
+EmissiveDistanceRange 0xd1c4816c
+EmissiveDivide 0x21ad1cd9
 EmissiveEnabled 0x333333e6
 EmissiveEnabledMask 0x4b564f57
 EmissiveExp 0x998f874c
@@ -5078,6 +5134,7 @@ EmissiveHeightFadeStart 0xc8d10679
 EmissiveInnerExp 0x80b27021
 EmissiveIntensity 0x2f6dc5b
 EmissiveIntensity01 0xe00adb41
+EmissiveIntensity02 0x3fa0f50a
 EmissiveIntensityAo 0x4944691a
 EmissiveIntensityBaseColor 0xb8810d81
 EmissiveIntersectDistance 0x6a48bafa
@@ -5106,12 +5163,21 @@ EmissivePlanet 0x553044cf
 EmissivePlanetTiling 0x2345342b
 EmissivePower 0xb5a80b3f
 EmissiveRoughnessRange 0xdb3857ea
+EmissiveScatterAmount 0x92dbbb8a
 EmissiveScreen 0x1c0d156f
 EmissiveStart01 0x4f22a31d
 EmissiveStrenght 0x5ad89c
 EmissiveStrength 0x7fa622b1
 EmissiveTexture 0x319f552e
+EmissiveTextureBlend 0x5610217f
+EmissiveTextureIntensity 0xc7456686
 EmissiveThickness 0x7be2d3ae
+EmissiveTimeBias 0xc05d5916
+EmissiveTimeHeightScale 0x95698c9e
+EmissiveTimeHeightScatter 0x677b7a9d
+EmissiveTimeIntensity 0x96cc8737
+EmissiveTimeScatter 0x21187b35
+EmissiveTimeSpeed 0xacd8e5c5
 EmissiveTint 0xf19782b9
 EmissiveToggle 0xe0c17f2f
 EmissiveUVDirection 0x3412359b
@@ -5122,8 +5188,13 @@ EmissiveVariationTile 0x775dd2a0
 EmissiveWaveGradient 0x3de979ac
 EmissiveWaveSize 0xd0a0e0fc
 EmissiveWaveSpeed 0x14f7ceac
+EmissiveWeight 0x72a5de23
+EmissiveWeight1 0x25ae1df4
+EmissiveWeight2 0xd4d9e57b
 EmissiveWhite 0xfe791cd6
+EmissiveWindIntensity 0xa5059b08
 EmissiveYellow 0x25f999f8
+Emissive_color 0x2833db25
 Emissivebasecolor 0xdd8f51cb
 Emissivemask 0xc150bf7e
 Emissiveness 0xbe9e6da9
@@ -5150,6 +5221,7 @@ EmoteStoic 0x479f81
 EmoteTaunt 0xe39468cd
 EmpGrenade 0xf40f072d
 EmptyPaperStack 0xa164c04a
+EmptyVariable 0x878843de
 EnableColorChange 0x2e91dae6
 EnableEllipse 0x28134268
 End 0xe783d2bd
@@ -5240,6 +5312,7 @@ EnvSound 0xe3649695
 EnvironmentLuminosity 0xeee59e17
 Enxi 0x7be2e01c
 EquipmentSwitched 0xfa31cb43
+Erode 0xf3a76fb9
 ErodeChannel 0xffb2e9fc
 ErodeEndsTightness 0x5b9d651f
 ErodeMap 0x48c5615b
@@ -5345,6 +5418,7 @@ EyelidUpperR 0x3d879d3b
 Eyelids 0x64d4e17d
 Eyes 0x5bf215a4
 FLFactoryPiston 0x2c30eee8
+FPS 0x32ce1b57
 FRFactoryPiston 0xa4923700
 Face 0xa6569df2
 Face01 0x7672db5c
@@ -5357,6 +5431,9 @@ FaceDone 0x141d490e
 FaceIndex 0x55045460
 FaceUpBlend 0x593207a5
 FacingSpine2 0x4e92bf88
+FactionWeight 0xa57829dc
+FactionWeight1 0x465b294c
+FactionWeight2 0x98bbd201
 FactoryStart 0xa740c080
 FactoryStop 0x754b5e6f
 FadeAwayTighten 0x5d6d144
@@ -5369,6 +5446,7 @@ FadeDistance 0x6a887e29
 FadeEnds 0x935cc439
 FadeFar 0x15d4ed3a
 FadeInOutType 0xf2fa4ed9
+FadeMult 0xd5741718
 FadeNear 0x761c1b72
 FadeNearCamera 0x44c2594c
 FadeOffset 0x2426a7ff
@@ -5608,6 +5686,7 @@ FlattenTexture 0xab08c251
 FlatteningLookup 0xdbcd240d
 FlickerAdd01 0xb2c81baf
 FlickerAdd02 0xa1706e31
+FlickerChance 0x893ee8e0
 FlickerColor 0xf957a475
 FlickerLow 0xf6c73809
 FlickerMin 0xfa750cb9
@@ -5662,7 +5741,9 @@ FloorUpper 0xf0121b4d
 FloorUpper02 0xcad5b305
 FloorUpperVariation01 0x977e2094
 FlowMapFad03be1 0x49753283
+FlowMapUvCorrection 0x554d2eea
 FlowSpeed 0x3c3476dc
+FlowSpeedMax 0x49fb2586
 Flower 0x23ba43a9
 Fly 0x71853bec
 FlyIn 0xd7a3e525
@@ -18444,11 +18525,14 @@ GetUpBelly 0xd36e14d4
 Gizmo 0xfb389de3
 GizmoMaterial 0xf34eab8a
 Gkxnwy 0x382aeecc
+GlassColor 0xc301d982
 GlassCurve 0xaeb2af1a
 GlassData 0xc0dedd9d
+GlassFog 0xfe97d3e0
 GlassRandomSlope 0x88149c4e
 GlassRoughness 0xbc1cae70
 GlassSpecular 0xe17af293
+GlassThickness 0x8bfa91a8
 GlassTint 0xfcc2d851
 Glide 0x7af33997
 GlideEnter 0xd9e46021
@@ -18466,6 +18550,9 @@ GlitchAmount 0x4408549c
 GlitchAmountScalar 0x30f22966
 GlitchCenterOffset 0xf85d2474
 GlitchColor 0x80b10f6d
+GlitchColor1 0x06a66161
+GlitchColor2 0x3040b707
+GlitchColor3 0xafda5323
 GlitchColorPower 0xa85d996a
 GlitchDistortionamount 0xb544c2f4
 GlitchGridSize 0xe8b7f452
@@ -18496,6 +18583,7 @@ GlowMultiplier 0xea0cb9a8
 GlowOffset 0x657c095b
 GlowRange 0x3926bc90
 GlowTemperature 0xabf3dfb9
+GlowUpMultiplier 0xa08149f7
 Glyph 0x469d327
 GnarlyTreeStump01 0x56494f3f
 Gold 0x5e9fcf1
@@ -18534,6 +18622,9 @@ GradingGroupIdTrunk 0x4eab5256
 GradingGroupIdVistaDetail 0xb1330d2a
 GradingGroupIdWeathering 0x1b9bb2b7
 GradingSecondaryGroupId 0x5b4b896b
+GradingWeight 0x3afab982
+GradingWeight1 0xad90548a
+GradingWeight2 0x9795daa3
 GrainSpeed 0x6e7453a
 GraphData 0xfb440ec5
 GraphIntegralColorMult 0xd1f30597
@@ -18917,6 +19008,7 @@ HealFracture 0xd0061c77
 HealthPack 0xb96ad757
 HealthyIdle 0x8d261289
 HeatDisipationFactor 0x51c24794
+HeatFade 0x040bf536
 HeatGlowColor 0x7e7346df
 HeatGlowFallof 0x755986a0
 HeatGlowIntensity 0x40b8ce8e
@@ -18947,6 +19039,7 @@ HeelRotationR 0xa8d2522b
 Height 0xef1c29a0
 HeightAtStart 0x4f40c921
 HeightContrast 0x538d72ec
+HeightDist 0xb3069e17
 HeightFeathering 0x2b5dbb45
 HeightGradientScale 0x59a5a05b
 HeightLimitEnd 0xf6a90ebe
@@ -19460,6 +19553,7 @@ IntelPda 0xc09236b
 Intensity 0x32f447e5
 Intensity01 0x7cadc791
 Intensity02 0xda6851
+Intensity03 0xf64af948
 Intensity12865b0b 0x38ab7c71
 Intensity51bb27bc 0x74a9fc05
 IntensityD9c4287a 0xf47eb58b
@@ -19504,6 +19598,8 @@ IntersectionTickhness 0x158da361
 InterserctionBrightness 0x5d38f538
 InterserctionExp 0xdeb3e257
 InterserctionThickness 0x765398ae
+IntervalMulti 0x560a9040
+IntervalValue 0x85545808
 IntroExit 0xa2ce6b2d
 IntroStarted 0x1ba4c8b9
 InvDotSize 0x8ba75892
@@ -19515,6 +19611,7 @@ InverseDepth 0x9eb70a83
 InverseDepthDist 0xe848b009
 InverseTerrainWtm 0xbe5c8cf7
 InvertFresnel 0x9d3bc7e1
+InvertGradient 0xc4cb1c2d
 InvertInnerGlowFresnel 0x253b2c93
 InvertInnerGlowFresnelInvert 0x6f7332cf
 InvertInnerGlowFresnelMax 0x8038f0a5
@@ -19528,6 +19625,11 @@ InvestigateLook 0xced25cff
 InvestigateLookEnd 0x9ec3d839
 Invisible 0x7f27f46a
 Ioffset 0x774a112b
+IorIntensity 0xb1651388
+IorMaskAlphaThreshold 0x5c3c9802
+IorMaskContrast 0xce96bc9b
+IorNoiseTiling 0xb54d0a22
+IrEmissive 0xbebca8fa
 IrFresnel 0x2aa08dab
 IriEnd 0xfbd576fc
 IriIntensityTextureless 0x94a6b13a
@@ -20652,6 +20754,7 @@ LegsDisabledDone 0x53180786
 LegsDisabledRagdoll 0xa63d7a3e
 LegsLeft 0xe5984bd8
 LegsRight 0xac4fc34d
+LengthIntensity 0xcf908ee7
 LensColor 0xa08c4aac
 LensCutoutEnabled 0x92a26701
 LensCutoutTexture 0x89bbcec2
@@ -20863,6 +20966,8 @@ LinearFadeOffsets 0xa66c75e2
 LinearSampler 0x61734c57
 LineupIdle 0xa24077a6
 Link8mm 0x1583c10c
+LiquidColor 0xd084cb66
+LiquidFog 0xaf68b167
 Listen 0x9c89d177
 Lmbp 0x76ba6bf4
 LmgBoxLarge 0x4b321c14
@@ -20922,6 +21027,8 @@ LogLarge03 0x30aa3c3c
 LogMedium01 0x880da1bb
 LogMedium02 0xc0f9a5d4
 LogSmall01 0xaeb703d4
+LogoPosition 0x6add61b1
+LogoSize 0x46b840db
 LookDeactivate 0xb9683d55
 LookPitch 0x5f145846
 LookYaw 0x7deecf30
@@ -22291,6 +22398,7 @@ MeleeStickyBonkProne 0xa955b26
 MeleeStomp 0xae39abc
 MenuIdle 0x32f3c317
 Mesh 0x48ff3137
+MeshOpacity 0x2bf14dbe
 MeshParticleId 0x390e7eb0
 Meshes 0xc8ce1e78
 Metal 0xe3d18ca2
@@ -22336,6 +22444,7 @@ MieBeta 0x3e5c7796
 MieBetaSpaceplanet 0x15da2926
 MieHeight 0x985c4670
 MieTintHax 0xb013d3df
+MinAlbedo 0x12cd8324
 MinDistFade 0xdd3a471f
 MinEdgeOpacity 0xfcb740fb
 MinEmissive 0xe938de6
@@ -22635,10 +22744,15 @@ NoiseArray 0x44f1ac4d
 NoiseBias 0xb800acde
 NoiseChannel 0x19aa33b6
 NoiseChannel02 0x9d5fd779
+NoiseChannel1 0xe9367171
+NoiseChannel2 0x9484aa94
 NoiseDamageMaskColor 0x415dfd17
 NoiseDamageMaskColorAmount 0xc5e8b578
 NoiseDamageMaskColorOpacity 0x7370bcc6
 NoiseDamageMaskColorSharpness 0xe6034cb1
+NoiseDistort1 0x7cb4c7dd
+NoiseDistort2 0x4cd5e504
+NoiseDistortionAmount 0xda7deea2
 NoiseExp 0xdf914ea5
 NoiseExpCurve 0x682c8aae
 NoiseExpCurveEnd 0xc1e36b80
@@ -22667,6 +22781,8 @@ NoiseMultLow 0xd0855995
 NoiseNormal 0xd84b77a9
 NoiseOffset 0x5727dc8a
 NoiseOpacity 0x1d45907c
+NoiseOpacity1 0x4b6b9f28
+NoiseOpacity2 0x036292ed
 NoiseOpacityMult 0x194a711a
 NoisePack 0xff1abc29
 NoisePack01 0x55114bec
@@ -22759,6 +22875,7 @@ Oalw 0xd67fa71c
 ObjScale 0x1a423cd4
 ObjWorldPos 0x69c1535d
 ObjectScale 0xaea9f175
+ObjectScaleXYTrueXZFalse 0x322f9f9b
 ObjectToWorld 0x5c110c2a
 ObjectiveColonyRelay 0x94a06e61
 ObjectiveDestroyed 0xaa38a000
@@ -22813,6 +22930,7 @@ OnDowned 0x4dd54c9f
 OnLanded 0x6293c393
 OnPlanet 0xb704c8f2
 OnlyEdgeMult 0x8b64acd8
+OpMult 0xbad6f2fd
 Opacity 0x2bbe599c
 OpacityBase 0xab58e70d
 OpacityClipMap 0xcbde381b
@@ -22825,6 +22943,8 @@ OpacityGradientExp 0xb5bcded8
 OpacityLifetimeExp 0xdb171777
 OpacityLifetimeModifier 0xb6e2e02a
 OpacityMap 0x080375a3
+OpacityMax 0x478e164a
+OpacityMin 0x1e264f81
 OpacityMult 0x718ea144
 OpacityMult01 0x198c936
 OpacityMult02 0x679c1f62
@@ -23304,6 +23424,7 @@ PresentRocketRevert 0x5a3c8acf
 Press 0x45ac4353
 PressButton 0xae80c2a3
 PrevLinearDepthMip6 0x11e9171e
+PreventScatter 0x0c9bac0a
 PreventTerrainDeformation 0xc012efe1
 PreventsTerrainDeformation 0xcfe823b0
 PrimararyColorVariationNormalBlend 0xf34c3be1
@@ -23372,6 +23493,10 @@ ProxyColor 0xf130f567
 Pt 0x4a2ca9c9
 PullLever 0x64f6e298
 PulseFrequency 0xbb36c7fb
+PulseGlowAnimOffset 0xd1073d45
+PulseGlowAnimSpeed 0x17a6096c
+PulseGlowIntensityOffset 0x20b41a6d
+PulseGlowIntensityScale 0x9bb6ea65
 PulseIntensity 0x37b8f877
 Pump 0xa0c1388a
 PumpActive 0x886c1357
@@ -24244,6 +24369,8 @@ Redlight 0xd5b1050f
 ReelHose 0x76d192f8
 ReflectionMap 0xc9bb117d
 ReflectionsTint 0x51630846
+Refraction 0xddddeaeb
+RefractionIndex 0xf2fe0821
 Refresh 0xa9e556e8
 RegenAmount 0xc35f89b3
 RegionPositionOffset 0x549d02af
@@ -24466,6 +24593,7 @@ ResetLocomotionLeft 0x1b47a959
 ResetLocomotionRight 0xad90ee54
 ResolutionMultiplier 0x58d8dd8
 ResolutionSetting 0x43695f7b
+ResolutionSetting01 0xbac06d0f
 RestraintLeft 0xb7c6106
 RestraintRight 0xbcb7d4bc
 ResumeFlight 0x2137e530
@@ -24584,6 +24712,9 @@ RimExp 0x2968d76e
 RimIntensity 0x55ad7ec8
 RimPower 0xabfb240
 Ring 0xa55f9dfb
+RingPower 0xabf09853
+RingSharpness 0xc50bf6df
+RingThickness 0x4c1e5079
 RingsMaterial 0x53465f55
 RippleDisplacement 0x651917f9
 RippleRes 0xdafeb745
@@ -24734,6 +24865,7 @@ RotatorWhole 0x7500366e
 Roughness 0xea2298b5
 RoughnessBase 0x4dec56f9
 RoughnessCuravture 0x6b127e15
+RoughnessIntensity 0xd0361ee9
 RoughnessLerp 0xabba8688
 RoughnessMap 0xc567338d
 RoughnessMax 0xaf2562e
@@ -25149,6 +25281,7 @@ SampleScale 0xd97a202
 SampleTerrain 0x24c37b60
 SampleTerrainAlbedo 0xc89c53ec
 SampleTerrainColor 0xd5febcfb
+SandWeight 0x9ea1bb58
 Sandbag01 0x7de168d1
 Sandbag02 0xcb98ed74
 Sandbag03 0x90662f0
@@ -25227,9 +25360,11 @@ ScatterDensityMap 0x00cf75dc
 ScatterLookup 0xb23c7aba
 ScatterNormal 0xdb3a137b
 ScatterNormalArray 0xedc73fa2
+ScatterOffset 0x367e0cfe
 ScatterRsh 0x9c273856
 ScatterRshArray 0xd38eb0d7
 ScatterSlot 0xa7e50614
+ScatterStrength 0x3dec2ef8
 ScatterSubsurface 0x83afec2d
 ScatterSubsurfaceArray 0x342a232
 ScatterTilerLookup 0xc7e51feb
@@ -25268,8 +25403,12 @@ ScopeArm01 0xd636354d
 ScopeArm02 0xdfe7a953
 ScopeArm03 0xd726a2ac
 ScopeLens 0x62c5bff7
+ScorchColor 0x8580d8c5
 ScorchMarks 0x5637e5d3
 ScorchMarksAmount 0x539977e9
+ScorchRoughness 0x72837f78
+ScratchIntensity 0xefe475e1
+ScratchesTiling 0x1e7eaab0
 Scream 0x8a036146
 Screen 0xef6c44a6
 Screen01 0x9769a1fd
@@ -25675,6 +25814,7 @@ Shutter3 0xba5668b
 Shutter4 0x18048022
 Shutter5 0x8a77267c
 Shutter6 0x8340ad15
+ShutterSpeed 0x6304f7df
 Shuttle 0xb4d3d2c4
 ShuttleBayBuilding 0xaa74db48
 ShuttleBayBuildingAntenna 0xfdd96479
@@ -25733,6 +25873,7 @@ SinNoiseExp 0x33a1c216
 SinNoiseMult 0xc4068998
 SinSpeed 0x52eadb9a
 SinTimeSpeed 0xeeb5b35a
+SineAmount 0x20589ccd
 SineAmplitude01 0x3e7b097e
 SineAngleOffset 0x307b3ed0
 SineColorAmount 0x97260388
@@ -25964,6 +26105,7 @@ SpaceStarLut 0xda2108c8
 SpaceStarLutTmp 0x1e4dd1bc
 SpaceStars 0x6fa060c4
 SpaceSunLightColor 0x5aaff6a0
+SpaceTile 0x07b05a05
 SpacebattleBattle01 0x8b6d4c0d
 SpacebattleShips02Rigs 0x921698e0
 Spawn 0xd4828a6
@@ -26002,6 +26144,7 @@ SpecularIntensity 0xb4888905
 SpecularLow 0xec776716
 SpecularMix 0xc689a4bf
 SpecularMulti 0xfc3a0cce
+SpecularPower 0x90b47dd5
 SpecularRim 0x3ff4362e
 SpecularTextureless 0xd327a56b
 SpecularVal 0x2a990083
@@ -26010,8 +26153,11 @@ Speed02 0xa552380d
 SpeedBubbles 0x1bf0364c
 SpeedLinesMult 0x2b79ec65
 SpeedLinesTile 0x39b35d0e
+SpeedMax 0xbb0244f1
 SpeedMult 0x3ad29c49
 SpeedNoise 0xc01fc7f
+SpeedNoise1 0xbb916771
+SpeedNoise2 0xfb5ab114
 SpeedTex01 0xc4462e3f
 SpeedTex02 0x68ae2fac
 SpeedUpDown 0xcfe8c5f6
@@ -26119,6 +26265,7 @@ SsrSamplesPerFrame 0x31a3d536
 SsrScreenEdgeThreshold 0x9f9b8654
 SsrTotalFrames 0xb4a77c88
 SssColor 0x5086eea5
+SssColor01 0x2cd5c4a5
 SssDiffusion 0x68b91c2a
 SssGradient 0x8bd32a93
 SssIntensity 0xf5c7ccd2
@@ -26172,6 +26319,7 @@ StarIntensity 0xcd14ede8
 StarMagnitudes 0xef2fa749
 StarOpacities 0x7abc9146
 StarTemperatures 0xd1fea3ce
+StarTile 0xe65dc542
 StarTilingAmount 0xb8d05848
 Start 0x88f1af97
 StartAngle 0x3b936cd5
@@ -26200,6 +26348,7 @@ StateLanded 0x59718ef6
 StateUnaware 0x139e9db
 Static 0x72ce5ba
 StaticDebris 0xf5c362a8
+StaticWeathering 0x2e0bee05
 Statt 0xeace2b17
 SteeringTurn 0x11d9f72c
 SteeringWheel 0xe958d448
@@ -26281,6 +26430,7 @@ SubsurfaceCurve 0xcc57f014
 SubsurfaceDetailCurve 0xb200382a
 SubsurfaceDiff 0xc32c22cb
 SubsurfaceDiffusion 0xd43cfc8b
+SubsurfaceDiffusion01 0x6116d192
 SubsurfaceFadeCurve 0x519aa783
 SubsurfaceFadeDistance 0x460fa0f8
 SubsurfaceInt 0x7ed050fb
@@ -26294,6 +26444,11 @@ SubsurfaceRim 0x476a9982
 SubsurfaceThickness 0x15e00526
 SubsurfaceTint 0x304b6073
 SubsurfaceWrap 0x2c9d0736
+Subsurface_Diffusion 0x819ab6ce
+Subsurface_Thickness 0x52d5e4d3
+Subsurface_color 0xcb25459a
+Subsurface_intensity 0xc00838cb
+Subsurface_wrap 0x5b493c40
 SubtractAlpha 0xdef98318
 SubtractMult 0x8ab5794b
 SubusrafaceIntensity 0x3426b6a1
@@ -26560,6 +26715,7 @@ TerrainBlendHeight 0x16180767
 TerrainBlendMultiplier 0x7031167f
 TerrainBlendingData 0xea6d5de8
 TerrainColorLerp 0x74e52404
+TerrainDeformation 0xa044c334
 TerrainDeformationMaxDepth 0x6a612db
 TerrainDeformationScissorOffset 0xd48ed9a6
 TerrainDeformationScorchMaterialId 0xb8cc3d51
@@ -26587,6 +26743,8 @@ Test 0x2f4a8724
 Test01 0x7a3a6f92
 Test02 0xd707d37a
 Test03 0xc167182b
+TestSpeed 0xfa25f7eb
+Testt 0xe13d8319
 Tex 0x1070f86a
 Tex0 0x62225332
 Tex01 0xcb9cbad2
@@ -26852,6 +27010,8 @@ TexNormalXyAoRoughMap 0xe189d9fa
 TexNormalXyRoughnessOpacity 0xee92b590
 TexNormals 0xf0af22a3
 TexOffset 0xae5a5c0e
+TexOffset1 0xfffb76d2
+TexOffset2 0xe71f9557
 TexOffsetNoise 0x6cf2ddb4
 TexOffsetSpeed 0x60f050b8
 TexOffsetTexture 0x36d14ea4
@@ -26923,6 +27083,8 @@ TexSpaceStarLutTmp 0xbc70484
 TexSpecIriIntensityIriThicknessMap 0x85f4dff2
 TexSpecularBrdfLut 0x90e3d060
 TexSpeed 0x7e2c2a9a
+TexSpeed1 0x1187dc3d
+TexSpeed2 0x1feb48cc
 TexSporeNoise 0x3c9e27ca
 TexSsaoBuffer 0xa64735b6
 TexSssLut 0x9f1bc846
@@ -26954,6 +27116,8 @@ TexTexturePack 0x47d485ab
 TexTextureRgbaMap 0x331ff463
 TexThumbnailImageToCopy 0xae460379
 TexTile 0xa7000e85
+TexTile1 0x36d51099
+TexTile2 0x288f6f5c
 TexTilerArray 0xdc128706
 TexTrimDecal 0xcdc7be74
 TexTriplanarDetailAlbedo 0xf74e3ecc
@@ -27006,6 +27170,7 @@ TexWoundDerivative 0xa55aca8e
 TexWoundLutToAdd 0x8e2831ae
 TexWoundNormal 0x2b45a737
 Texcoord 0xb77a0f36
+TextureColor 0xb5e76dbb
 TextureData 0x91074c9e
 TextureDensityVisualization 0x63629748
 TextureGrayscaleMap 0xd6d31981
@@ -27157,6 +27322,7 @@ TimeOfDayBlendLightsource 0x3492ff45
 TimeOfDayOverridesEnabled 0x1f3d37a9
 TimeOfDayUtility 0xe425fcde
 TimeOffset 0x19b99be6
+TimeScale 0xa0996d51
 TimeSpeed 0x56b17ae
 TimeWorldPosOffset 0x877d9a68
 Timer 0x6bdd349b
@@ -27169,6 +27335,7 @@ Tint 0xf0d16ec3
 Tint01 0x38e14032
 Tint02 0x3a89b151
 Tint02Mult 0xc3023515
+Tint03 0x1cca95d1
 TintMaskColor 0xc3befbff
 TintMix1 0xc67b67b1
 TintMix2 0x711d5534
@@ -27491,6 +27658,7 @@ TutorialDeathTrenchWall04 0x5b0fdf53
 TwistLeft 0x8cfd5f2c
 TwistRight 0xdd99b750
 U 0xd54a870d
+UVSpaceThree 0xf137723d
 UgG 0x3dbee803
 Ui3dCamera 0x8ec7dc42
 Ui3dCameraDir 0xe2d53d5
@@ -27529,8 +27697,10 @@ UnderlightIntensity 0xace5616e
 UnderlyingNormalBehindDecalOpacity 0x16790495
 Unfold 0xffc19c30
 UnfoldAntenna 0x859bc4db
+UniformColor 0xe2414cd7
 Unload 0xdbeabed
 UnloadDone 0xeade6daa
+UnlockCorrupted 0x20c9c5b7
 Unmounted 0x1d24fded
 UnreachableTaunt 0x2df6da7
 UpDown 0xe74b4b38
@@ -27575,6 +27745,7 @@ UseColortint 0x11cf312
 UseCylindricalUv 0x2c5ef271
 UseDataTex 0x1393fb1b
 UseDecalFade 0xe3aee687
+UseDecalRgbChannels 0xbe93ef73
 UseDirectionFromCenter 0x4b9f425e
 UseDisplacement 0x90e0fcac
 UseDistFade 0xc3da2f76
@@ -27587,6 +27758,7 @@ UseErodeMap 0xd588b138
 UseExplosionCenter 0xe005d489
 UseFadeHarshness 0x7ebafcd
 UseFadeStart 0x86c1cb0b
+UseFlicker 0xa339c325
 UseFlipbook 0xd92233eb
 UseFlipbookBlending 0xb7bdafe4
 UseForwardAxis 0x322fc2f6
@@ -27598,6 +27770,7 @@ UseLut 0x8e478fe8
 UseLutColor 0xa1f488d4
 UseMainUvs 0xf226a5a5
 UseManualId 0x361cc25c
+UseMask 0xa4e70085
 UseMaskTex 0xcdecfabe
 UseMetallicAsAlpha 0x38ee7058
 UseMetallicMap 0xa6d8ed4b
@@ -27641,6 +27814,7 @@ UseWorldSpaceCoords 0x81e182fe
 UseWpoMask 0x5aa1b7c3
 Usepolaruv 0x6e5fd6c1
 UtilitiesSpeakers 0x5cbbbf30
+UvCorrection 0xfc8c9364
 UvDistort 0x60438d40
 UvDistortion 0x7e5a29de
 UvExp 0x14f54d76
@@ -27653,6 +27827,7 @@ UvExpV 0x8c960aff
 UvFlip 0xddb7b9e8
 UvGradient 0xc578ee1c
 UvGradientExp 0x1ead13f3
+UvMappingTechnique 0x2c0e446c
 UvMappingTechniques 0x2aa849e7
 UvMask 0x2a8279db
 UvMultiplier 0xb67c4d31
@@ -27673,6 +27848,7 @@ UvRotationAngle 0x6868272c
 UvScale 0x42f8951f
 UvScalingMult 0xeec7e67e
 UvScalingRatio 0x600047db
+UvTiling 0x103c2cfa
 UvUMask 0x7b95f38e
 UvUMaskMax 0xe67e858c
 UvUMaskMin 0x5f4dd44b
@@ -27918,6 +28094,7 @@ WaterContrast 0x1a077cd6
 WaterDeepColor 0xabda42b2
 WaterDeepTint 0x84943d7e
 WaterDensity 0x575a05df
+WaterDisruptionFogAlpha 0x0e7e45b2
 WaterEnabled 0x70c5c7fd
 WaterHeight 0x4a673160
 WaterMat 0x772fdbbf
@@ -27925,6 +28102,7 @@ WaterMaterialSharpness 0x492c965d
 WaterMurkyness 0xd261cb4f
 WaterOpacity 0x219e6755
 WaterOpacityCutoff 0x959ab26d
+WaterPack2Amount 0x0d3518dd
 WaterPatch 0x28442ea9
 WaterPlane 0xf6be031c
 WaterRotate 0xaa2dd43a
@@ -27936,6 +28114,7 @@ WaterTarget 0xd9bb11af
 WaterTime 0xd436a026
 WaterZHeight 0xba597d13
 Wave 0xdfa75fba
+WaveExp 0xda80addc
 WaveGradient 0x844d46eb
 WaveSize 0x333d7a04
 WaveSpeed 0x669b529b
@@ -27981,6 +28160,7 @@ WearRoughnessBlend 0x310e0c97
 WearShift 0xa93db3e7
 WearTile 0xeb8b5e93
 WeatherColorLerp 0x1e3da8ac
+WeatherDamage 0x56c8732e
 WeatherEffectAmount 0x1f51b0f0
 WeatherEffectBillboardOpacity 0x8db4ed4a
 WeatherEffectBillboardSize 0xa2dab550
@@ -28035,6 +28215,7 @@ WeatheringTileFactor 0xe8c432eb
 WeatheringTiling 0x325d6bd5
 WeatheringUpFadeInfluence 0x5f01c74b
 WeatheringVariant 0x60e7d2a1
+WeatheringVariant01 0xe1e00d8b
 WeatheringWrap 0xf62ae492
 WeldStanding 0x8ad4a981
 WeldStandingExit 0x50aafc81
@@ -28043,6 +28224,7 @@ Welder 0xf43ba66c
 WeldingTool 0xe3a08caf
 WepScoutwalkerRocket 0xdb20c546
 Wetness 0x43c7218a
+WetnessAmount 0x0710d87b
 WetnessBottom 0xa02f567b
 WetnessHeight 0x7092235b
 WetnessHeight92d214fe 0xaa9dcf7c
@@ -28142,7 +28324,10 @@ Wire03 0x3fef15c
 Wire04 0x5cba8243
 WithinCaveColor 0x3ff418e9
 Wlsa 0xcd8df88d
+WobbleDirection 0xbfe1c494
 WobbleFreq 0x68c6cd97
+WobbleOffset 0x83423fee
+WobbleScale 0x840bf7e5
 WobbleSpeed 0x8b28fd53
 WobbleSpin 0x8d797389
 WobbleStr 0xbdbdc601
@@ -28151,6 +28336,10 @@ WorkTerminal 0x9741eb2
 WorkTerminalExit 0xfdd944dc
 WorkTerminalLoop 0x6b1ef8b
 World 0x4d46ae3b
+WorldGradingColorValueVariation 0x893dfc7d
+WorldGradingSeedInfluence 0xcec536ad
+WorldGradingZoneWeightInfluence 0xdcb4786f
+WorldMaskAoMaskingInfluence 0x6300e226
 WorldMaskSize 0xefcc0fe9
 WorldOverlayAmount 0xf1b2299d
 WorldOverlayColor 0x5d11515e
@@ -28216,3 +28405,18 @@ ZipperGrenade 0xf39ac48e
 ZoneFogTint 0xd8994a65
 ZoneMaterialScatterLinker 0x499eafd7
 ZoneWetness 0x26cbbde4
+animated 0x03b45976
+base_color 0xcb577b8f
+color 0x06776dda
+frames 0xbb0b6743
+material_01_tile_multiplier 0x6d8b1cc1
+material_02_tile_multiplier 0xda090fc2
+material_03_tile_multiplier 0xcc4cd210
+material_04_tile_multiplier 0xe2adf753
+material_05_tile_multiplier 0x20decba4
+material_06_tile_multiplier 0x2ad15711
+material_07_tile_multiplier 0x39b6920a
+material_08_tile_multiplier 0x624b2e6e
+noise01_speed 0xfc9d5a75
+noise02_speed 0x0480319a
+parallax_height 0x4d299d6e
