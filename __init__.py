@@ -3044,7 +3044,6 @@ class SaveStingrayUnitOperator(Operator):
             return{'CANCELLED'}
         if SwapID and SwapID.isnumeric():
             ID = SwapID
-        m = model[ID]
         meshes = model[ID]
         for mesh_index, mesh in meshes.items():
             try:
@@ -3052,19 +3051,6 @@ class SaveStingrayUnitOperator(Operator):
             except IndexError:
                 excpectedLength = len(Entry.LoadedData.RawMeshes) - 1
                 self.report({'ERROR'}, f"MeshInfoIndex of {mesh_index} for {object.name} exceeds the number of meshes. Expected maximum MeshInfoIndex is: {excpectedLength}. Please change the custom properties to match this value and resave the mesh.")
-                return{'CANCELLED'}
-        for mesh_index, mesh in meshes.items():
-            try:
-                if Entry.LoadedData.RawMeshes[mesh_index].DEV_BoneInfoIndex == -1 and object[
-                    'BoneInfoIndex'] > -1:
-                    self.report({'ERROR'},
-                                f"Attempting to overwrite static mesh with {object[0].name}"
-                                f", which has bones. Check your MeshInfoIndex is correct.")
-                    return{'CANCELLED'}
-                Entry.LoadedData.RawMeshes[mesh_index] = mesh
-            except IndexError:
-                self.report({'ERROR'},
-                            f"MeshInfoIndex for {object[0].name} exceeds the number of meshes")
                 return{'CANCELLED'}
         wasSaved = Entry.Save(BlenderOpts=BlenderOpts)
         if not wasSaved:
