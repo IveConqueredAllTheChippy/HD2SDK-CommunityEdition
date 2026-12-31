@@ -2583,7 +2583,7 @@ def CreateModel(stingray_unit, id, Global_BoneNames, bones_entry, state_machine_
                 f.material_index = matNum
             matNum += 1
         # remove gore mesh
-        if bpy.context.scene.Hd2ToolPanelSettings.RemoveGoreMeshes and goreIndex:
+        if bpy.context.scene.Hd2ToolPanelSettings.RemoveGoreMeshes and goreIndex is not None and len(mesh.Materials) > 1:
             PrettyPrint(f"Removing Gore Mesh")
             verticies = []
             for vert in bm.verts:
