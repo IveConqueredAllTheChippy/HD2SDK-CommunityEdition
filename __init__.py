@@ -97,6 +97,8 @@ Global_materialpath      = f"{AddonPath}/materials"
 Global_typehashpath      = f"{AddonPath}/hashlists/typehash.txt"
 Global_friendlynamespath = f"{AddonPath}/hashlists/friendlynames.txt"
 
+Global_usernamespath     = f"{AddonPath}_names.txt" # next to the config file, so addon updates keep it
+
 Global_archivehashpath   = f"{AddonPath}/hashlists/archivehashes.json"
 Global_variablespath     = f"{AddonPath}/hashlists/shadervariables.txt"
 Global_texturetypespath  = f"{AddonPath}/hashlists/texturetypes.txt"
@@ -429,15 +431,13 @@ def HasFriendlyName(ID):
 def AddFriendlyName(ID, Name):
     Global_TocManager.SavedFriendlyNames = []
     Global_TocManager.SavedFriendlyNameIDs = []
-    if int(ID) in Global_NameHashes:
-        Global_NameHashes[int(ID)] = str(Name)
-        return
     Global_NameHashes[int(ID)] = str(Name)
+    Global_UserNames[int(ID)] = str(Name)
     SaveFriendlyNames()
 
 def SaveFriendlyNames():
-    with open(Global_friendlynamespath, 'w', encoding="utf-8") as f:
-        for ID, Name in Global_NameHashes.items():
+    with open(Global_usernamespath, 'w', encoding="utf-8") as f:
+        for ID, Name in Global_UserNames.items():
             if Name != "":
                 string = str(ID) + " " + str(Name)
                 f.writelines(string+"\n")
@@ -454,7 +454,15 @@ def LoadTypeHashes():
             Global_TypeHashes.append([int(parts[0], 16), parts[1].replace("\n", "")])
 
 Global_NameHashes = {} # file ID -> friendly name
+Global_UserNames = {} # names set by the user, these win over the downloaded list
 def LoadNameHashes():
+    if os.path.exists(Global_usernamespath):
+        with open(Global_usernamespath, 'r', encoding="utf-8", errors="replace") as f:
+            for line in f.readlines():
+                parts = line.rstrip("\n").split(" ", 1)
+                if len(parts) == 2 and parts[0].isdigit():
+                    Global_UserNames[int(parts[0])] = parts[1]
+        Global_NameHashes.update(Global_UserNames)
     with open(Global_friendlynamespath, 'r', encoding="utf-8") as f:
         for line in f.readlines():
             parts = line.split(" ", 1)
