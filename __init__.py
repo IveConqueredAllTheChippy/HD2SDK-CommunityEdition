@@ -740,7 +740,7 @@ class SearchToc:
     def FromFile(self, path):
         self.UpdatePath(path)
         bin_data = b""
-        file = open(path, 'r+b')
+        file = open(path, 'rb')
         bin_data = file.read(12)
         magic, numTypes, numFiles = struct.unpack("<III", bin_data)
         if magic != 4026531857:
@@ -1279,7 +1279,7 @@ def SaveStingrayMaterial(self, ID, TocData, GpuData, StreamData, LoadedData: Sti
         if mat.DEV_DDSPaths[TexIdx] != None:
             # get texture data
             StingrayTex = StingrayTexture()
-            with open(mat.DEV_DDSPaths[TexIdx], 'r+b') as f:
+            with open(mat.DEV_DDSPaths[TexIdx], 'rb') as f:
                 StingrayTex.FromDDS(f.read())
             Toc = MemoryStream(IOMode="write")
             Gpu = MemoryStream(IOMode="write")
@@ -1743,7 +1743,7 @@ def BlendImageToStingrayTexture(image, StingrayTex):
     subprocess.run([Global_texconvpath, "-y", "-o", tempdir, "-ft", "dds", "-dx10", "-f", StingrayTex.Format, "-sepalpha", "-alpha", "--", dds_path], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     
     if os.path.isfile(dds_path):
-        with open(dds_path, 'r+b') as f:
+        with open(dds_path, 'rb') as f:
             StingrayTex.FromDDS(f.read())
     else:
         raise Exception("Failed to convert TGA to DDS")
@@ -2917,17 +2917,17 @@ def ImportDump(self: Operator, Entry: TocEntry, filepath: str):
         GpuResourchesPath = f"{path}.gpu"
         StreamPath = f"{path}.stream"
 
-        with open(path, 'r+b') as f:
+        with open(path, 'rb') as f:
             Entry.TocData = f.read()
 
         if os.path.isfile(GpuResourchesPath):
-            with open(GpuResourchesPath, 'r+b') as f:
+            with open(GpuResourchesPath, 'rb') as f:
                 Entry.GpuData = f.read()
         else:
             Entry.GpuData = b""
 
         if os.path.isfile(StreamPath):
-            with open(StreamPath, 'r+b') as f:
+            with open(StreamPath, 'rb') as f:
                 Entry.StreamData = f.read()
         else:
             Entry.StreamData = b""
@@ -3445,7 +3445,7 @@ def SaveImagePNG(filepath, object_id):
             PrettyPrint(dds_path)
             if not os.path.exists(dds_path):
                 raise Exception(f"Failed to convert to dds texture for: {dds_path}")
-            with open(dds_path, 'r+b') as f:
+            with open(dds_path, 'rb') as f:
                 StingrayTex.FromDDS(f.read())
             Toc = MemoryStream(IOMode="write")
             Gpu = MemoryStream(IOMode="write")
@@ -3464,7 +3464,7 @@ def SaveImageDDS(filepath, object_id):
             # get texture data
             Entry.Load()
             StingrayTex = Entry.LoadedData
-            with open(filepath, 'r+b') as f:
+            with open(filepath, 'rb') as f:
                 StingrayTex.FromDDS(f.read())
             Toc = MemoryStream(IOMode="write")
             Gpu = MemoryStream(IOMode="write")
@@ -3572,7 +3572,7 @@ def CreateModdedMaterial(template, ID=None):
     Entry.TypeID = MaterialID
     Entry.MaterialTemplate = template
     Entry.IsCreated = True
-    with open(path, 'r+b') as f:
+    with open(path, 'rb') as f:
         data = f.read()
     Entry.TocData_OLD   = data
     Entry.TocData       = data
@@ -3789,7 +3789,7 @@ class ImportXAMLOperator(Operator, ImportHelper):
             if Entry.IsLoaded == False:
                 Entry.Load()
 
-            with open(self.filepath, 'r+b') as f:
+            with open(self.filepath, 'rb') as f:
                 Entry.LoadedData.xamlData = f.read()
             
             Entry.Save()
