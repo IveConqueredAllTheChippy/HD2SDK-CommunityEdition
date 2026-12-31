@@ -1160,6 +1160,13 @@ class TocManager():
             return PatchEntry
         return None
 
+    def GetOrAddPatchEntry(self, FileID, TypeID) -> TocEntry:
+        # use this before changing an entry, so the one of the loaded archive stays as it is in the game
+        Entry = self.GetPatchEntry_B(int(FileID), int(TypeID))
+        if Entry == None:
+            Entry = self.AddEntryToPatch(int(FileID), int(TypeID))
+        return Entry
+
     def RemoveEntryFromPatch(self, FileID, TypeID, ReloadUI=True):
         if self.ActivePatch != None:
             self.ActivePatch.RemoveEntry(FileID, TypeID, ReloadUI=ReloadUI)
@@ -2903,29 +2910,29 @@ class ImportDumpByIDOperator(Operator, ImportHelper):
 
 def ImportDump(self: Operator, Entry: TocEntry, filepath: str):
     if Entry != None:
-        if not Entry.IsLoaded: Entry.Load(False, False)
         path = filepath
         GpuResourchesPath = f"{path}.gpu"
         StreamPath = f"{path}.stream"
 
         with open(path, 'rb') as f:
-            Entry.TocData = f.read()
+            TocData = f.read()
 
+        GpuData = b""
         if os.path.isfile(GpuResourchesPath):
             with open(GpuResourchesPath, 'rb') as f:
-                Entry.GpuData = f.read()
-        else:
-            Entry.GpuData = b""
+                GpuData = f.read()
 
+        StreamData = b""
         if os.path.isfile(StreamPath):
             with open(StreamPath, 'rb') as f:
-                Entry.StreamData = f.read()
-        else:
-            Entry.StreamData = b""
+                StreamData = f.read()
 
-        Entry.IsModified = True
-        if not Global_TocManager.IsInPatch(Entry):
-            Global_TocManager.AddEntryToPatch(Entry.FileID, Entry.TypeID)
+        # the entry of the archive gets the data too, because saving a unit or an animation starts from it
+        for DumpEntry in [Entry, Global_TocManager.GetOrAddPatchEntry(Entry.FileID, Entry.TypeID)]:
+            DumpEntry.SetData(TocData, GpuData, StreamData)
+            # what was loaded before belongs to the old data
+            DumpEntry.LoadedData = None
+            DumpEntry.IsLoaded = False
             
         self.report({'INFO'}, f"Imported Raw Dump: {path}")
     
@@ -3426,14 +3433,16 @@ def SaveImagePNG(filepath, object_id):
         if len(filepath) > 1:
             # get texture data
             Entry.Load()
-            StingrayTex = Entry.LoadedData
+            StingrayTex = deepcopy(Entry.LoadedData)
             tempdir = tempfile.gettempdir()
             PrettyPrint(filepath)
             PrettyPrint(StingrayTex.Format)
-            subprocess.run([Global_texconvpath, "-y", "-o", tempdir, "-ft", "dds", "-dx10", "-f", StingrayTex.Format, "-sepalpha", "-alpha", "--", filepath], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
             fileName = Path(filepath).with_suffix(".dds").name
             dds_path = f"{tempdir}/{fileName}"
             PrettyPrint(dds_path)
+            if os.path.isfile(dds_path):
+                os.remove(dds_path) # so a failed conversion can not pick up an old file
+            subprocess.run([Global_texconvpath, "-y", "-o", tempdir, "-ft", "dds", "-dx10", "-f", StingrayTex.Format, "-sepalpha", "-alpha", "--", filepath], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
             if not os.path.exists(dds_path):
                 raise Exception(f"Failed to convert to dds texture for: {dds_path}")
             with open(dds_path, 'rb') as f:
@@ -3442,7 +3451,9 @@ def SaveImagePNG(filepath, object_id):
             Gpu = MemoryStream(IOMode="write")
             Stream = MemoryStream(IOMode="write")
             StingrayTex.Serialize(Toc, Gpu, Stream)
-            # add texture to entry
+            # add texture to the entry in the patch
+            Entry = Global_TocManager.GetOrAddPatchEntry(object_id, TexID)
+            Entry.LoadedData = StingrayTex
             Entry.SetData(Toc.Data, Gpu.Data, Stream.Data, False)
 
             Global_TocManager.Save(int(object_id), TexID)
@@ -3454,14 +3465,16 @@ def SaveImageDDS(filepath, object_id):
             PrettyPrint(f"Saving image DDS: {filepath} to ID: {object_id}")
             # get texture data
             Entry.Load()
-            StingrayTex = Entry.LoadedData
+            StingrayTex = deepcopy(Entry.LoadedData)
             with open(filepath, 'rb') as f:
                 StingrayTex.FromDDS(f.read())
             Toc = MemoryStream(IOMode="write")
             Gpu = MemoryStream(IOMode="write")
             Stream = MemoryStream(IOMode="write")
             StingrayTex.Serialize(Toc, Gpu, Stream)
-            # add texture to entry
+            # add texture to the entry in the patch
+            Entry = Global_TocManager.GetOrAddPatchEntry(object_id, TexID)
+            Entry.LoadedData = StingrayTex
             Entry.SetData(Toc.Data, Gpu.Data, Stream.Data, False)
 
             Global_TocManager.Save(int(object_id), TexID)
@@ -3776,7 +3789,7 @@ class ImportXAMLOperator(Operator, ImportHelper):
         
         EntryIDs = IDsFromString(self.object_id)
         for EntryID in EntryIDs:
-            Entry = Global_TocManager.GetEntryByLoadArchive(int(EntryID), XamlID)
+            Entry = Global_TocManager.GetOrAddPatchEntry(EntryID, XamlID)
             if Entry.IsLoaded == False:
                 Entry.Load()
 
@@ -3785,10 +3798,6 @@ class ImportXAMLOperator(Operator, ImportHelper):
             
             Entry.Save()
 
-            Entry.IsModified = True
-            if not Global_TocManager.IsInPatch(Entry):
-                Global_TocManager.AddEntryToPatch(Entry.FileID, Entry.TypeID)
-                
             self.report({'INFO'}, f"Imported Xaml File: {self.filepath}")
         
         # Redraw
@@ -3812,7 +3821,7 @@ class ExportXAMLOperator(Operator):
         
         EntryIDs = IDsFromString(self.object_id)
         for EntryID in EntryIDs:
-            Entry = Global_TocManager.GetEntryByLoadArchive(int(EntryID), XamlID)
+            Entry = Global_TocManager.GetEntry(int(EntryID), XamlID, SearchAll=True)
             if Entry.IsLoaded == False:
                 Entry.Load()
 
