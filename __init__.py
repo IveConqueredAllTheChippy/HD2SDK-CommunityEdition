@@ -1827,7 +1827,7 @@ def LoadStingrayBones(ID, TocData, GpuData, StreamData, Reload, MakeBlendObject)
     return StingrayBonesData
     
 def SaveStingrayBones(self, ID, TocData, GpuData, StreamData, LoadedData):
-    f = MemoryStream(TocData, IOMode="write") # Load in original TocData before overwriting it
+    f = MemoryStream(IOMode="write")
     LoadedData.Serialize(f)
     return [f.Data, b"", b""]
 

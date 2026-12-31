@@ -43,5 +43,6 @@ def LoadBoneHashes(path, Global_BoneNames):
     file = open(path, "r")
     text = file.read()
     for line in text.splitlines():
-        Global_BoneNames[int(line.split()[0])] = line.split()[1]
+        bone_hash, name = line.split(" ", 1)
+        Global_BoneNames[int(bone_hash)] = name
     
