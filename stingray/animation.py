@@ -17,6 +17,10 @@ class AnimationEntry:
         self.data = []
         self.data2 = []
         
+    def is_bone_data(self):
+        # for sounds and float curves "bone" is not the index of a bone
+        return not (self.type == 0 and self.subtype in [2, 7])
+        
     def Serialize(self, tocFile):
         if tocFile.IsReading():
             self.load(tocFile)
@@ -63,6 +67,9 @@ class AnimationEntry:
             elif subtype == 6:
                 # scale data (uncompressed)
                 data2 = tocFile.vec3_float(temp_arr)
+            elif subtype == 7:
+                # value of a float curve, bone is the index of the curve
+                data2 = [tocFile.float32(temp)]
             elif subtype == 2: # triggers sounds?
                 data2 = bytearray()
             else:
@@ -138,6 +145,9 @@ class AnimationEntry:
                 # scale data (uncompressed)
                 #data2 = tocFile.vec3_float(temp_arr)
                 tocFile.vec3_float(self.data2)
+            elif subtype == 7:
+                # value of a float curve
+                tocFile.float32(self.data2[0])
             elif subtype == 2: # triggers sounds?
                 pass
  
@@ -307,7 +317,7 @@ class StingrayAnimation:
             tocFile.seek(tocFile.tell()-2)
             entry = AnimationEntry()
             entry.Serialize(tocFile)
-            if not (entry.type == 0 and entry.subtype not in [2, 4, 5, 6]):
+            if not (entry.type == 0 and entry.subtype not in [2, 4, 5, 6, 7]):
                 self.entries.append(entry)
         for initial_state in self.initial_bone_states:
             if initial_state.scale[0] == 0:
@@ -420,9 +430,9 @@ class StingrayAnimation:
     def remove_bone(self, bone_index):
         self.initial_bone_states.pop(bone_index)
         self.bone_count -= 1
-        self.entries = [entry for entry in self.entries if entry.bone != bone_index]
+        self.entries = [entry for entry in self.entries if not entry.is_bone_data() or entry.bone != bone_index]
         for entry in self.entries:
-            if entry.bone > bone_index:
+            if entry.bone > bone_index and entry.is_bone_data():
                 entry.bone -= 1
                 
     def remove_bone_list(self, bone_index_list):
@@ -438,9 +448,9 @@ class StingrayAnimation:
         for bone_index in bone_index_list:
             self.initial_bone_states.pop(bone_index)
         self.bone_count -= len(bone_index_list)
-        self.entries = [entry for entry in self.entries if entry.bone not in bone_index_list]
+        self.entries = [entry for entry in self.entries if not entry.is_bone_data() or entry.bone not in bone_index_list]
         for entry in self.entries:
-            if entry.type == 0 and entry.subtype == 2: continue
+            if not entry.is_bone_data(): continue
             entry.bone -= adjustment_list[entry.bone]
 
     def add_bone(self, bone):
@@ -471,8 +481,7 @@ class StingrayAnimation:
         #if self.is_additive_animation:
         #    raise AnimationException("Saving additive animations is not yet supported")
         #self.entries.clear()
-        self.entries = [entry for entry in self.entries if (entry.type == 0 and entry.subtype == 2)]
-        print(len(self.entries))
+        self.entries = [entry for entry in self.entries if not entry.is_bone_data()]
         self.initial_bone_states.clear()
         action = armature.animation_data.action
         idx = bones_data.index(b"StingrayEntityRoot")
