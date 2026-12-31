@@ -1105,10 +1105,10 @@ class TocManager():
         if self.ActiveArchive == None:
             raise Exception("No Archive exists to create patch from, please open one first")
 
-        patch = deepcopy(self.ActiveArchive)
-        patch.TocEntries  = []
-        patch.TocDict     = {}
-        patch.TocTypes    = []
+        patch = StreamToc()
+        patch.magic    = self.ActiveArchive.magic
+        patch.unknown  = self.ActiveArchive.unknown
+        patch.unk4Data = bytearray(self.ActiveArchive.unk4Data)
         # TODO: ask for which patch index
         path = self.ActiveArchive.Path
         if path.find(".patch_") != -1:
