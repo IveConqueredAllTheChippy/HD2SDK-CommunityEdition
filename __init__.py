@@ -1323,7 +1323,7 @@ def SaveStingrayMaterial(self, ID, TocData, GpuData, StreamData, LoadedData: Sti
                 Global_TocManager.AddNewEntryToPatch(Entry)
                 mat.TexIDs[TexIdx] = TextureID
                 
-        if self.MaterialTemplate != None:
+        if self.MaterialTemplate != None and texturesFilepaths[TexIdx] != None:
             path = texturesFilepaths[TexIdx]
             if not os.path.exists(path):
                 raise Exception(f"Could not find file at path: {path}")
@@ -1416,7 +1416,7 @@ def CreateAddonMaterial(ID, StingrayMat: StingrayMaterial, mat, Entry: TocEntry)
             PrettyPrint(f"Failed to load texture {TextureID}. This is not fatal, but does mean that the materials in Blender will have empty image texture nodes", "warn")
             pass
         
-        if "Normal" in name:
+        if "Normal" in name and texImage.image:
             texImage.image.colorspace_settings.name = 'Non-Color'
 
         mat.node_tree.links.new(texImage.outputs['Color'], group.inputs[idx])
@@ -1594,7 +1594,8 @@ def SetupNormalMapTemplate(nodeTree, inputNode, normalMap, bsdf):
 
 def SetupAdvancedBlenderMaterial(nodeTree, inputNode, outputNode, bsdf, separateColor, normalMap, TextureNodes, group, mat):
     bsdf.inputs['Emission Strength'].default_value = 0
-    TextureNodes[5].image.colorspace_settings.name = 'Non-Color'
+    if TextureNodes[5].image:
+        TextureNodes[5].image.colorspace_settings.name = 'Non-Color'
     nodeTree.nodes.remove(separateColor)
     inputNode.location = (-750, 0)
     separateColorNormal = nodeTree.nodes.new('ShaderNodeSeparateColor')
@@ -1677,11 +1678,20 @@ def GenerateMaterialTextures(Entry: TocEntry):
     if group == None:
         raise Exception("Could not find node group within material")
     filepaths = []
+    # one path for each input, so the index is the same as the texture slot. None keeps the current texture
     for input_socket in group.inputs:
         PrettyPrint(input_socket.name)
-        if input_socket.is_linked:
+        if not input_socket.is_linked:
+            filepaths.append(None)
+        else:
             for link in input_socket.links:
+                if link.from_node.type != 'TEX_IMAGE':
+                    raise Exception(f"Material {material.name}: input {input_socket.name} must be connected to an image texture node")
                 image = link.from_node.image
+                if image is None:
+                    PrettyPrint(f"Input {input_socket.name} has no image, keeping the current texture", 'WARN')
+                    filepaths.append(None)
+                    continue
                 if image.packed_file:
                     image.unpack(method="WRITE_LOCAL")
                 path = bpy.path.abspath(image.filepath)
