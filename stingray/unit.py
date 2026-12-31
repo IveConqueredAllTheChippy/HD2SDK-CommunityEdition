@@ -48,7 +48,7 @@ class StingrayMeshFile:
         PrettyPrint("Serialize")
         if f.IsWriting() and not redo_offsets:
             # duplicate bone info sections if needed
-            temp_boneinfos = [None for n in range(len(self.BoneInfoArray))]
+            temp_boneinfos = list(self.BoneInfoArray) # keep the ones that no mesh uses
             for Raw_Mesh in self.RawMeshes:
                 idx         = Raw_Mesh.MeshInfoIndex
                 Mesh_info   = self.MeshInfoArray[self.DEV_MeshInfoMap[idx]]
