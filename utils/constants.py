@@ -78,7 +78,9 @@ Global_TypeIDs = [
     0xf7a09f8bb35a1d49, #havok_physics_properties
     0xfcaaf813b4d3cc1e, #camera_shake
     0x5ee65304478f8db5, #bik2
-    0x46bc82aae9ae0565, #unknown
+    0x46bc82aae9ae0565, #xaml
+    0xcbae3394881e3d1b, #ttf
+    0xc883fa9183235880, #otf
 ]
 
 Global_IconDict = {

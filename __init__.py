@@ -5200,8 +5200,8 @@ class HellDivers2ToolsPanel(Panel):
         row.prop(scene.Hd2ToolPanelSettings, "SearchField", icon='VIEWZOOM', text="")
         global Global_Foldouts
         for Type in sorted(DisplayTocTypes, key=lambda e: e.TypeID):
-            ui_list = getattr(scene, f"list_{Type.TypeID}")
-            if len(ui_list) == 0:
+            ui_list = getattr(scene, f"list_{Type.TypeID}", None) # None for types missing in Global_TypeIDs
+            if not ui_list:
                 continue
             if not ui_list[0].item_visible:
                 continue
