@@ -665,14 +665,14 @@ class StingrayMeshFile:
                 if HasNormals and not len(mesh.VertexNormals)    > 0:
                     mesh.VertexNormals = [[0,0,0] for n in mesh.VertexPositions]
                 if HasColors and not len(mesh.VertexColors) > 0:
-                    mesh.VertexColors = [[0, 0, 0, 0] for n in mesh.VertexColors]
+                    mesh.VertexColors = [[0, 0, 0, 0] for n in mesh.VertexPositions]
                 if HasTangents and not len(mesh.VertexTangents)   > 0:
                     mesh.VertexTangents = [[0,0,0] for n in mesh.VertexPositions]
                 if HasBiTangents and not len(mesh.VertexBiTangents) > 0:
                     mesh.VertexBiTangents = [[0,0,0] for n in mesh.VertexPositions]
                 if IsSkinned and not len(mesh.VertexWeights) > 0:
                     mesh.VertexWeights      = [[0,0,0,0] for n in mesh.VertexPositions]
-                    mesh.VertexBoneIndices  = [[[0,0,0,0] for n in mesh.VertexPositions]*NumBoneIndices]
+                    mesh.VertexBoneIndices  = [[[0,0,0,0] for n in mesh.VertexPositions] for i in range(NumBoneIndices)]
                 if IsSkinned and len(mesh.VertexBoneIndices) > NumBoneIndices:
                     mesh.VertexBoneIndices = mesh.VertexBoneIndices[::NumBoneIndices]
                 if NumUVs > len(mesh.VertexUVs):
@@ -2071,7 +2071,7 @@ def GetMeshData(og_object, Global_TocManager, Global_BoneNames):
                     # remap = bone_info[mesh.LodIndex].GetRemappedIndex(real_index)
                     if HDGroupIndex+1 > len(boneIndices):
                         dif = HDGroupIndex+1 - len(boneIndices)
-                        boneIndices.extend([[[0,0,0,0] for n in range(len(mesh.vertices))]]*dif)
+                        boneIndices.extend([[[0,0,0,0] for n in range(len(mesh.vertices))] for i in range(dif)])
                     boneIndices[HDGroupIndex][vert_idx][group_idx] = HDBoneIndex
                     weights[vert_idx][group_idx] = group.weight
         if boneIndices == []:
