@@ -8,7 +8,7 @@ bl_info = {
 #region Imports
 
 # System
-import ctypes, os, tempfile, subprocess, time, webbrowser, shutil, datetime
+import ctypes, io, os, tempfile, subprocess, time, webbrowser, shutil, datetime
 import random as r
 from copy import deepcopy
 import copy
@@ -22,6 +22,7 @@ import json
 import struct
 import concurrent.futures
 import zipfile
+import zlib
 import shutil
 import importlib
 
@@ -4104,18 +4105,20 @@ class AutoUpdateOperator(Operator):
     bl_description = "Updates the addon to the latest release"
     
     def execute(self, context):
-        r = requests.get("https://api.github.com/repos/boxofbiscuits97/HD2SDK-CommunityEdition/releases/latest")
-        if r.status_code != 200:
-            self.report({'ERROR'}, "Error fetching latest update")
-            return {'CANCELLED'}
-        data = r.json()
-        download_url = data["assets"][0]["browser_download_url"]
-        r = requests.get(download_url)
-        if r.status_code != 200:
-            self.report({'ERROR'}, "Error fetching latest update")
+        # have the complete new version in memory before the old one is deleted
+        try:
+            r = requests.get(Global_latestVersionLink, timeout=10)
+            r.raise_for_status()
+            download_url = r.json()["assets"][0]["browser_download_url"]
+            r = requests.get(download_url, timeout=60)
+            r.raise_for_status()
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            if z.testzip() is not None or not any(name.startswith("HD2SDK-CommunityEdition") for name in z.namelist()):
+                raise zipfile.BadZipFile("unexpected contents")
+        except (requests.RequestException, zipfile.BadZipFile, zlib.error, ValueError, LookupError) as err:
+            self.report({'ERROR'}, f"Error fetching latest update: {err}")
             return {'CANCELLED'}
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        zipfilepath = os.path.join(script_dir, "temp.zip")
         for item in os.listdir(script_dir):
             item = os.path.join(script_dir, item)
             if os.path.isfile(item):
@@ -4128,10 +4131,6 @@ class AutoUpdateOperator(Operator):
                     shutil.rmtree(item)
                 except:
                     pass
-        with open(zipfilepath, "wb") as f:
-            for chunk in r.iter_content(chunk_size=8192):
-                f.write(chunk)
-        z = zipfile.ZipFile(zipfilepath)
         for member in z.namelist():
             if member.startswith("HD2SDK-CommunityEdition") and not member.endswith('/'):
                 relative_path = os.path.relpath(member, "HD2SDK-CommunityEdition")
@@ -4147,10 +4146,6 @@ class AutoUpdateOperator(Operator):
                 except:
                     pass
         z.close()
-        try:
-            os.remove(zipfilepath)
-        except:
-            pass
         bpy.ops.script.reload()
         return {'FINISHED'}
 
