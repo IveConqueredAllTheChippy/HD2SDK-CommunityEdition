@@ -804,7 +804,7 @@ class BoneInfo:
             self.Remaps.append(r)
             
         for i in range(1, self.NumRemaps):
-            self.RemapOffsets.append(self.RemapOffsets[i-1]+4*self.RemapCounts[i])
+            self.RemapOffsets.append(self.RemapOffsets[i-1]+4*self.RemapCounts[i-1])
                 
 class StreamInfo:
     def __init__(self):
