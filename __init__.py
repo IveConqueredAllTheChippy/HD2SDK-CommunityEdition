@@ -579,6 +579,7 @@ class TocEntry:
             TocFile.seek(self.TocDataOffset)
             self.TocData = bytearray(self.TocDataSize)
         elif TocFile.IsWriting():
+            TocFile.seek(ceil(float(TocFile.tell())/16)*16)
             self.TocDataOffset = TocFile.tell()
         self.TocData = TocFile.bytes(self.TocData)
 
