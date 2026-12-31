@@ -1943,10 +1943,7 @@ def HasZeroVerticies(self, objects):
     return False
 
 def UnitNotValidToSave(self):
-    objects = bpy.context.selected_objects
-    for i, obj in enumerate(objects):
-        if obj.type != 'MESH':
-            objects.pop(i)
+    objects = [obj for obj in bpy.context.selected_objects if obj.type == 'MESH']
 
     return (PatchesNotLoaded(self) or 
             CheckDuplicateIDsInScene(self, objects) or 
