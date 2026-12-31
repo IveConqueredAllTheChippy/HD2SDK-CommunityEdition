@@ -1741,11 +1741,23 @@ def BlendImageToStingrayTexture(image, StingrayTex):
     dds_path = f"{tempdir}/blender_img.dds"
     tga_path = f"{tempdir}/blender_img.tga"
 
-    image.file_format = 'TARGA_RAW'
-    image.filepath_raw = tga_path
-    image.save()
+    if os.path.isfile(dds_path):
+        os.remove(dds_path) # so a failed conversion can not pick up the previous image
 
-    subprocess.run([Global_texconvpath, "-y", "-o", tempdir, "-ft", "dds", "-dx10", "-f", StingrayTex.Format, "-sepalpha", "-alpha", "--", dds_path], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+    # the image in Blender has to keep its path, format and unsaved changes
+    save_options = {"filepath": tga_path}
+    if "save_copy" in image.bl_rna.functions["save"].parameters:
+        save_options["save_copy"] = True
+    elif image.is_dirty:
+        image.pack() # Blender 4.0 has no save_copy and would forget that there are unsaved changes
+    old_format = image.file_format
+    try:
+        image.file_format = 'TARGA_RAW'
+        image.save(**save_options)
+    finally:
+        image.file_format = old_format
+
+    subprocess.run([Global_texconvpath, "-y", "-o", tempdir, "-ft", "dds", "-dx10", "-f", StingrayTex.Format, "-sepalpha", "-alpha", "--", tga_path], stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     
     if os.path.isfile(dds_path):
         with open(dds_path, 'rb') as f:
@@ -3236,13 +3248,22 @@ class SaveTextureFromBlendImageOperator(Operator):
             return {'CANCELLED'}
         Entries = EntriesFromString(self.object_id, TexID)
         for Entry in Entries:
-            if Entry != None:
-                if not Entry.IsLoaded: Entry.Load()
+            if Entry == None:
+                continue
+            if not Entry.IsLoaded: Entry.Load()
+            StingrayTex = deepcopy(Entry.LoadedData)
+            image = bpy.data.images.get(str(Entry.FileID))
+            if image:
                 try:
-                    BlendImageToStingrayTexture(bpy.data.images[str(self.object_id)], Entry.LoadedData)
-                except:
-                    PrettyPrint("No blend texture was found for saving, using original", "warn"); pass
-            Global_TocManager.Save(Entry.FileID, TexID)
+                    BlendImageToStingrayTexture(image, StingrayTex)
+                except Exception as err:
+                    self.report({'ERROR'}, f"Failed to save texture {Entry.FileID}: {err}")
+                    continue
+            else:
+                self.report({'WARNING'}, f"No Blender image named {Entry.FileID} was found, saved the original texture")
+            Entry = Global_TocManager.GetOrAddPatchEntry(Entry.FileID, TexID)
+            Entry.LoadedData = StingrayTex
+            Entry.Save()
         return{'FINISHED'}
 
 # import texture from archive button
