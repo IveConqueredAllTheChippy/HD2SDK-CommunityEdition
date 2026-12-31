@@ -253,7 +253,7 @@ Global_Materials = (
 def CheckBlenderVersion():
     global OnCorrectBlenderVersion
     BlenderVersion = bpy.app.version
-    OnCorrectBlenderVersion = (BlenderVersion[0] == 4) or (BlenderVersion[0] == 5 and BlenderVersion[1] <= 2)
+    OnCorrectBlenderVersion = (BlenderVersion[0] == 4) or (BlenderVersion[0] == 5 and BlenderVersion[1] <= 3)
     PrettyPrint(f"Blender Version: {BlenderVersion} Correct Version: {OnCorrectBlenderVersion}")
 
 def CheckAddonUpToDate():
@@ -5034,7 +5034,7 @@ class HellDivers2ToolsPanel(Panel):
         if not OnCorrectBlenderVersion:
             row.label(text="Using Incorrect Blender Version!")
             row = layout.row()
-            row.label(text="Please Use Blender 4.0 to 5.2")
+            row.label(text="Please Use Blender 4.0 to 5.3")
             return
 
         if bpy.app.version[0] == 5 and bpy.app.version[1] == 1:
