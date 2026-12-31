@@ -1322,7 +1322,7 @@ def decode_packed_oct_norm(norm):
 
 def encode_packed_oct_norm(x, y, z):
     x, y = octahedral_encode(x, y, z)
-    return int((x+1)*(1023.0/2.0)) | (int((y+1)*(1023.0/2.0)) << 10)
+    return round((x+1)*(1023.0/2.0)) | (round((y+1)*(1023.0/2.0)) << 10)
 
 class SerializeFunctions:
     
