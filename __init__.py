@@ -3923,20 +3923,20 @@ class ManuallyLoadArchivesOperator(Operator):
     def execute(self, context):
         global Global_TocManager
 
-        ID = self.archive_id
+        ID = self.archive_id.strip()
         if ID.startswith("0x"):
-            ID = hex_to_decimal(self.archive_id)
+            ID = ID[2:] # archive files are named after the hex ID
 
         path = os.path.join(Global_gamepath, ID)
 
-        if path != "" and (os.path.exists(path) or is_slim_version()):
+        if ID != "" and (os.path.isfile(path) or is_slim_version()):
             Global_TocManager.LoadArchive(path)
             name = f"{GetArchiveNameFromID(ID)} {ID}"
             self.report({'INFO'}, f"Loaded {name}")
             return{'FINISHED'}
         else:
-            message = "Archive Failed to Load"
-            if not os.path.exists(self.paths_str):
+            message = f"Archive Failed to Load: {ID} was not found"
+            if not os.path.exists(Global_gamepath):
                 message = "Current Filepath is Invalid. Change This in Settings"
             self.report({'ERROR'}, message )
             return{'CANCELLED'}
