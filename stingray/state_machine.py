@@ -147,7 +147,8 @@ class StingrayStateMachine:
         memory_stream.write(self.pre_blend_mask_data)
             
         # save blend masks
-        self.blend_mask_count = memory_stream.uint32(self.blend_mask_count)
+        if self.blend_mask_offset != 0:
+            self.blend_mask_count = memory_stream.uint32(self.blend_mask_count)
         for offset in self.blend_mask_offsets:
             offset = memory_stream.uint32(offset)
         for i, blend_mask in enumerate(self.blend_masks):
@@ -161,6 +162,8 @@ class StingrayStateMachine:
         
         # save unk data 01
         if self.unk_data_01_size > 0:
+            if memory_stream.tell() % 8 != 0:
+                memory_stream.seek(memory_stream.tell() + 4)
             self.unk_data_01_offset = memory_stream.tell() - offset_start
             memory_stream.write(self.unk_data_01)
         
