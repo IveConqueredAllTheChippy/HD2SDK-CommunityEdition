@@ -3323,9 +3323,8 @@ class ExportTexturePNGOperator(Operator, ExportHelper):
         if Entry != None:
             tempdir = tempfile.gettempdir()
             for i in range(Entry.LoadedData.ArraySize):
-                filename = os.path.basename(self.filepath)
-                directory = self.filepath.replace(filename, "")
-                filename = filename.replace(".png", "")
+                directory, filename = os.path.split(self.filepath)
+                filename = os.path.splitext(filename)[0]
                 layer = "" if Entry.LoadedData.ArraySize == 1 else f"_layer{i}"
                 dds_path = f"{tempdir}/{filename}{layer}.dds"
                 with open(dds_path, 'w+b') as f:
@@ -3333,11 +3332,12 @@ class ExportTexturePNGOperator(Operator, ExportHelper):
                         f.write(Entry.LoadedData.ToDDS())
                     else:
                         f.write(Entry.LoadedData.ToDDSArray()[i])
-                subprocess.run([Global_texconvpath, "-y", "-o", directory, "-ft", "png", "-f", "R8G8B8A8_UNORM", "-sepalpha", "-alpha", "--", dds_path])
-                if os.path.isfile(dds_path):
-                    self.report({'INFO'}, f"Saved PNG Texture to: {dds_path}")
+                result = subprocess.run([Global_texconvpath, "-y", "-o", directory, "-ft", "png", "-f", "R8G8B8A8_UNORM", "-sepalpha", "-alpha", "--", dds_path])
+                png_path = os.path.join(directory, f"{filename}{layer}.png")
+                if result.returncode == 0 and os.path.isfile(png_path):
+                    self.report({'INFO'}, f"Saved PNG Texture to: {png_path}")
                 else:
-                    self.report({'ERROR'}, f"Failed to Save Texture: {dds_path}")
+                    self.report({'ERROR'}, f"Failed to Save Texture: {png_path}")
         return{'FINISHED'}
     
     def invoke(self, context, event):
@@ -3393,9 +3393,9 @@ class BatchExportTexturePNGOperator(Operator):
                 dds_path = f"{tempdir}/{EntryID}.dds"
                 with open(dds_path, 'w+b') as f:
                     f.write(Entry.LoadedData.ToDDS())
-                subprocess.run([Global_texconvpath, "-y", "-o", self.directory, "-ft", "png", "-f", "R8G8B8A8_UNORM", "-alpha", "--", dds_path])
+                result = subprocess.run([Global_texconvpath, "-y", "-o", self.directory, "-ft", "png", "-f", "R8G8B8A8_UNORM", "-alpha", "--", dds_path])
                 filepath = f"{self.directory}/{EntryID}.png"
-                if os.path.isfile(filepath):
+                if result.returncode == 0 and os.path.isfile(filepath):
                     exportedfiles += 1
                 else:
                     self.report({'ERROR'}, f"Failed to save texture as PNG: {filepath}")
