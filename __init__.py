@@ -2209,6 +2209,8 @@ class SearchByEntryIDOperator(Operator, ImportHelper):
         archives = []
         PrettyPrint(f"Searching for {len(fileIDs)} IDs")
         for fileID in fileIDs:
+            if fileID.strip() == "":
+                continue
             ID = fileID.split()[0]
             try:
                 name = fileID.split(" ", 1)[1]
@@ -2219,6 +2221,8 @@ class SearchByEntryIDOperator(Operator, ImportHelper):
             ID = int(ID)
            
             Archives = SearchByEntryID([ID])
+            for Archive in Archives:
+                archives.append(f"{Archive.Name} {ID} {name}" if name else f"{Archive.Name} {ID}")
             if Archives and bpy.context.scene.Hd2ToolPanelSettings.LoadFoundArchives:
                 for Archive in Archives:
                     Global_TocManager.LoadArchive(Archive.Path, True, False)
@@ -2273,10 +2277,10 @@ def SearchByEntryID(IDs: list[int], includeAllInArchives=False):
                 if bpy.context.scene.Hd2ToolPanelSettings.LoadOnlyFirstFoundArchive:
                         break
         else:
-            for ID in IDs:
-                if ID in Archive.fileIDs:
-                    PrettyPrint(f"Found ID: {ID} in Archive: {Archive.Name}")
-                    archives.append(Archive)
+            found = [ID for ID in IDs if ID in Archive.fileIDs]
+            if found:
+                PrettyPrint(f"Found IDs: {found} in Archive: {Archive.Name}")
+                archives.append(Archive)
                 if bpy.context.scene.Hd2ToolPanelSettings.LoadOnlyFirstFoundArchive:
                     break
 
