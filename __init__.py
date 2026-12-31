@@ -2018,8 +2018,7 @@ def CheckVertexGroups(self, objects):
     return False
 
 def CopyToClipboard(txt):
-    cmd='echo '+txt.strip()+'|clip'
-    return subprocess.check_call(cmd, shell=True)
+    bpy.context.window_manager.clipboard = txt.strip()
 
 def hex_to_decimal(hex_string):
     try:
@@ -3878,8 +3877,7 @@ class CopyTextOperator(Operator):
 
     text: StringProperty()
     def execute(self, context):
-        cmd='echo|set /p="'+str(self.text).strip()+'"|clip'
-        subprocess.check_call(cmd, shell=True)
+        CopyToClipboard(str(self.text))
         self.report({'INFO'}, f"Copied: {self.text}")
         return{'FINISHED'}
 
@@ -4501,6 +4499,7 @@ class CopyHexIDOperator(Operator):
         object = context.active_object
         if not object:
             self.report({"ERROR"}, "No object is selected")
+            return {'CANCELLED'}
         try:
             ID = int(object["Z_ObjectID"])
         except:
@@ -4526,6 +4525,7 @@ class CopyDecimalIDOperator(Operator):
         object = context.active_object
         if not object:
             self.report({"ERROR"}, "No object is selected")
+            return {'CANCELLED'}
         try:
             ID = str(object["Z_ObjectID"])
         except:
