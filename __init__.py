@@ -1487,7 +1487,7 @@ def CreateShaderVariableNode(nodeTree, previousNode, data):
 def GetMaterialNodeTree(FileID: str) -> bpy.types.NodeTree:
     nodeTree = None
     mat = bpy.data.materials.get(FileID)
-    if mat != None:
+    if mat != None and mat.node_tree != None:
         mat_nodeTree = mat.node_tree
         for node in mat_nodeTree.nodes:
             if node.type == 'GROUP':
@@ -2758,7 +2758,7 @@ class DuplicateEntryOperator(Operator):
                 dup = material.copy()
                 dup.name = context.scene.new_id_entry
                 # set new ID in the shader node of the duplicated material, if it's an SDK material
-                for node in dup.node_tree.nodes:
+                for node in (dup.node_tree.nodes if dup.node_tree else []):
                     if node.type == 'GROUP':
                         nodeName = node.node_tree.name
                         if "-" in nodeName:
@@ -2825,7 +2825,7 @@ class RenamePatchEntryOperator(Operator):
             material = bpy.data.materials.get(self.object_id)
             if material:
                 material.name = self.NewFileID
-                for node in material.node_tree.nodes:
+                for node in (material.node_tree.nodes if material.node_tree else []):
                     if node.type == 'GROUP':
                         nodeName = node.node_tree.name
                         if "-" in nodeName:
@@ -3207,7 +3207,7 @@ def SaveMeshMaterials(objects):
             continue
 
         nodeName = ""
-        for node in material.node_tree.nodes:
+        for node in (material.node_tree.nodes if material.node_tree else []):
             if node.type == 'GROUP':
                 nodeName = node.node_tree.name
                 PrettyPrint(f"ID: {ID} Group: {nodeName}")
