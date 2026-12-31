@@ -2198,12 +2198,14 @@ class BulkLoadOperator(Operator, ImportHelper):
 
     def execute(self, context):
         self.file = self.filepath
-        f = open(self.file, "r")
-        entries = f.read().splitlines()
+        with open(self.file, "r") as f:
+            lines = f.read().splitlines()
+        # lines are "archive" or "archive name"
+        entries = [line.split()[0] for line in lines if line.strip() != ""]
         numEntries = len(entries)
         PrettyPrint(f"Loading {numEntries} Archives")
         numArchives = len(Global_TocManager.LoadedArchives)
-        entryList = (Global_gamepath + entry.split(" ")[0] for entry in entries)
+        entryList = [Global_gamepath + entry for entry in entries]
         Global_TocManager.BulkLoad(entryList)
         numArchives = len(Global_TocManager.LoadedArchives) - numArchives
         numSkipped = numEntries - numArchives
