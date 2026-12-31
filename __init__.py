@@ -102,8 +102,7 @@ Global_variablespath     = f"{AddonPath}/hashlists/shadervariables.txt"
 Global_texturetypespath  = f"{AddonPath}/hashlists/texturetypes.txt"
 Global_bonehashpath      = f"{AddonPath}/hashlists/bonehash.txt"
 
-Global_defaultgamepath   = "C:\Program Files (x86)\Steam\steamapps\common\Helldivers 2\data\ "
-Global_defaultgamepath   = Global_defaultgamepath[:len(Global_defaultgamepath) - 1]
+Global_defaultgamepath   = "C:/Program Files (x86)/Steam/steamapps/common/Helldivers 2/data/"
 Global_gamepath          = ""
 Global_gamepathIsValid   = False
 Global_searchpath        = ""
